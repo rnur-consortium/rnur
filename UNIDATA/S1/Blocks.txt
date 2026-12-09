@@ -191,6 +191,7 @@ FEF40..FEF8F; African Transitional
 FEF90..FEFFF; Layout Sandbox Space (erictom333 Reserved)
 
 # --- RNUR Set 1 Allocations (🟧) ---
+F700..F7FF; Pogi
 # NOTE: The former Set 1 allocations in U+EE00..U+EFFF (Benjamin Franklin's
 # Phonetic Additions, Loopiform, Sulat Hiligaynon, Western Script, Zurjon,
 # Foldian) were relocated to Set 2 (U+E820..U+E99F) during the Set 1 to Set 2
@@ -198,10 +199,10 @@ FEF90..FEFFF; Layout Sandbox Space (erictom333 Reserved)
 # represented in RNUR Set 1 (see above).
 # NOTE: The former Set 1 allocation U+F5C0..U+F71F (Placeholder) was relocated
 # to Set 2 (U+E9A0..U+EAFF) under the SPUCE allocation update of 2026-10-22.
-# The vacated Set 1 range is now split into the two provisional RNUR open
-# slots U+F5C0..U+F5FF and U+F700..U+F71F (charted as ??? territory) and the
-# SPUCE allocation U+F600..U+F6FF (Miscellaneous Symbols Extended-I). No
-# named RNUR Set 1 allocation remains in the BMP PUA.
+# The vacated Set 1 range was split into provisional RNUR open slots and the
+# SPUCE allocation U+F600..U+F6FF (Miscellaneous Symbols Extended-I). Pogi
+# was subsequently allocated U+F700..U+F7FF within the former ??? territory;
+# it remains subject to Set 2 Eviction if an upstream allocation conflicts.
 
 # --- RNUR Embassy Space in SPUCE (Shared Private Use Character Encoding) ---
 F9000..F900F; Benjamin Franklin's Phonetic Additions (RNUR Embassy Space in SPUCE)
@@ -228,14 +229,13 @@ FB1B0..FBFFF; OPEN_SLOT
 # Under the permanent-space migration rule they were dissolved into permanent
 # space (no Set 2 destination); their addresses are now part of the SPUCE
 # Atlantean and Quốc âm tân tự allocations above.
-# NOTE: U+F5C0..U+F5FF and U+F700..U+F71F were vacated by the relocation of
-# the Placeholder allocation to Set 2 (U+E9A0..U+EAFF); SPUCE has not assigned
-# them to another block yet, so they remain provisional RNUR ??? territory.
+# NOTE: U+F5C0..U+F5FF was vacated by the relocation of the Placeholder
+# allocation to Set 2 (U+E9A0..U+EAFF) and remains provisional RNUR ??? space.
+# Pogi occupies the former U+F700..U+F7FF ??? territory as a provisional RNUR
+# allocation subject to the upstream-authority hierarchy.
 # NOTE: U+FFF00..U+FFFBF was released by the SPUCE Fragments reduction of
 # 2026-10-19; the remaining SPUCE Fragments allocation is U+FFFC0..U+FFFEF.
 F5C0..F5FF; PROVISIONAL_RNUR_OPEN_SLOT
-F700..F71F; PROVISIONAL_RNUR_OPEN_SLOT
-F720..F7FF; PROVISIONAL_RNUR_OPEN_SLOT
 F820..F87F; PROVISIONAL_RNUR_OPEN_SLOT
 100000..10FFEF; PROVISIONAL_RNUR_OPEN_SLOT
 F1D00..F1EFF; PROVISIONAL_RNUR_OPEN_SLOT

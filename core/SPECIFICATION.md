@@ -107,15 +107,15 @@ The named RNUR allocation `Placeholder` moved out of Set 1 and into the Set 2 sa
 
 The destination is contiguous with, and does not overlap, the six Set 2 destinations of §3.1.2; the inclusive size (352 code points) is preserved.
 
-The vacated Set 1 range is not left empty. It is subdivided into three contiguous, non-overlapping ranges that cover `U+F5C0–U+F71F` exactly:
+At the time of the relocation, the vacated Set 1 range was subdivided into three contiguous, non-overlapping ranges that covered `U+F5C0–U+F71F` exactly:
 
 | Set 1 range | Status | Description |
 | :--- | :--- | :--- |
 | `U+F5C0`–`U+F5FF` | PROVISIONAL_RNUR_OPEN_SLOT (`???`) | Provisional RNUR open slot; SPUCE has not assigned this range to another block yet. |
 | `U+F600`–`U+F6FF` | SPUCE Allocation | Miscellaneous Symbols Extended-I. |
-| `U+F700`–`U+F71F` | PROVISIONAL_RNUR_OPEN_SLOT (`???`) | Provisional RNUR open slot; SPUCE has not assigned this range to another block yet. |
+| `U+F700`–`U+F71F` | PROVISIONAL_RNUR_OPEN_SLOT (`???`) | Provisional RNUR open slot at the time; later included within the Pogi allocation at `U+F700`–`U+F7FF` (§3.1.4). |
 
-* The two `???` ranges are provisional because SPUCE has not assigned them to another block yet. They carry no name, no allocation, and no encoded repertoire.
+* At that time, both `???` ranges were provisional because SPUCE had not assigned them to another block; the `U+F700`–`U+F71F` range was later incorporated into Pogi's provisional allocation (§3.1.4).
 * `Miscellaneous Symbols Extended-I` is a SPUCE allocation: SPUCE supplies the definition and RNUR represents it within its own Set 1 layer (recorded in `data/set1_master.csv` with the `SPUCE` flag and in `UNIDATA/S1/Blocks.txt` under the SPUCE Project Allocations section). Like the other SPUCE allocations, it carries no encoded repertoire yet.
 * The SPUCE allocation of `U+F92C0`–`U+F941F` (Placeholder, Plane 15) is a separate SPUCE allocation and is unaffected by this update.
 
@@ -123,9 +123,8 @@ The vacated Set 1 range is not left empty. It is subdivided into three contiguou
 
 * **U+F600–U+F6FF**: Miscellaneous Symbols Extended-I (SPUCE allocation — see §3.1.3).
 * **U+F5C0–U+F5FF**: PROVISIONAL_RNUR_OPEN_SLOT (`???`).
-* **U+F700–U+F71F**: PROVISIONAL_RNUR_OPEN_SLOT (`???`).
-* **U+F720–U+F7FF**: PROVISIONAL_RNUR_OPEN_SLOT.
 * **U+F820–U+F87F**: PROVISIONAL_RNUR_OPEN_SLOT.
+* **Pogi — U+F700–U+F7FF**: 256 code points; provisional RNUR Set 1 allocation; abugida intended for Indonesian and Malay. No individual character assignments or mappings are registered. If Kreative's UCSUR or SPUCE later allocates overlapping code points, Pogi is subject to Set 2 relocation under the upstream-authority hierarchy and Eviction Clause.
 
 #### 3.1.5 Permanent-Space Migration Rule for `???` Reservations
 
@@ -135,7 +134,7 @@ The vacated Set 1 range is not left empty. It is subdivided into three contiguou
 * No Set 2 destination is assigned to it; it is not recreated as a Set 2 open slot, placeholder, or provisional reservation, and it is not renamed to an invented script.
 * The Unicode code points themselves are never deleted.
 
-The two former Set 1 `???` reservations inside the SPUCE interval — `U+EE60–U+EE8F` and `U+EFB0–U+EFFF` — were removed by this rule and were **not** carried into Set 2. Their addresses nevertheless belong to SPUCE in the final Set 1 map because the nine SPUCE allocations replace the entire `U+EE00–U+EFFF` interval: `U+EE60–U+EE8F` is now part of Atlantean and `U+EFB0–U+EFFF` is part of Quốc âm tân tự. The permanent-space conversion describes how the provisional reservations were treated during migration; it does not override or erase the final RNUR Set 1 representation of the SPUCE-supplied allocations. The `???` ranges outside the migrated interval are untouched by this rule. The later `Placeholder` relocation (§3.1.3) is a separate, explicitly recorded allocation move, not a dissolution of a `???` reservation: `Placeholder` was a named allocation, and the two `???` ranges it leaves behind (`U+F5C0–U+F5FF` and `U+F700–U+F71F`) remain provisional RNUR territory in Set 1.
+The two former Set 1 `???` reservations inside the SPUCE interval — `U+EE60–U+EE8F` and `U+EFB0–U+EFFF` — were removed by this rule and were **not** carried into Set 2. Their addresses nevertheless belong to SPUCE in the final Set 1 map because the nine SPUCE allocations replace the entire `U+EE00–U+EFFF` interval: `U+EE60–U+EE8F` is now part of Atlantean and `U+EFB0–U+EFFF` is part of Quốc âm tân tự. The permanent-space conversion describes how the provisional reservations were treated during migration; it does not override or erase the final RNUR Set 1 representation of the SPUCE-supplied allocations. The `???` ranges outside the migrated interval are untouched by this rule. The later `Placeholder` relocation (§3.1.3) is a separate, explicitly recorded allocation move, not a dissolution of a `???` reservation: `Placeholder` was a named allocation, and the ranges it initially left provisional (`U+F5C0–U+F5FF` and `U+F700–U+F71F`) remain part of the migration history. Pogi was subsequently allocated in the latter area and the adjacent provisional `U+F720–U+F7FF` range (§3.1.4).
 
 ---
 
@@ -207,22 +206,32 @@ This tier applies to finalized allocations and the permanent structural space tr
 3. **Runtime Asset Override:** For software environments operating under RNUR compliance, the local font pre-processor runtime engine forces high-priority asset targeting over the native host system string fallback to prevent immediate layout corruption.
 
 ##### 3.5.3.2 Tier B: Provisional Allocations (BMP Provisional Blocks & Empty Plane 15 Gaps)
-This tier applies to sectors explicitly designated as Provisional RNUR Territory — including the BMP provisional blocks `U+F5C0–U+F5FF`, `U+F700–U+F71F`, `U+F720–U+F7FF` and `U+F820–U+F87F` — which operate defensively under an active upstream vacuum. Because these regions are subject to an absolute Upstream Authority hierarchy, a collision triggers an agile escape vector:
+This tier applies to sectors explicitly designated as Provisional RNUR Territory — including BMP provisional open slots `U+F5C0–U+F5FF` and `U+F820–U+F87F`, and Pogi's provisional allocation at `U+F700–U+F7FF`. Every RNUR Set 1 script registered in `???` territory must use status `Provisional Lease / Pending Upstream Ratification` and is subject to this same Tier B Set 2 eviction policy. The permanent RNUR embassy ranges `U+F9000–U+F9FFF` and `U+FB000–U+FBFFF` are not `???` territory and are excluded. Because provisional ranges are subject to an absolute Upstream Authority hierarchy, a collision triggers an agile escape vector:
 1. **Dynamic Database Migration:** The registry master pipeline executes an automated offline database migration, shifting the displaced script's records away from the collision zone and into the first available, unassigned tracking ranges at the base of the Set 2 sandbox layer.
 2. **Metric Refactoring:** Font compilation tools rebuild and refactor the underlying glyph metrics and code point mappings to align cleanly with the new sandbox target plane destination.
 3. **Upstream Compliance:** The vacated Set 1 coordinate pair $(1, C)$ is updated in the master database to mirror the native upstream allocation, completely clearing out runtime font rendering pollution.
 
-> **Migration note (BMP `???` dissolution):** The former BMP provisional blocks `U+EE60–U+EE8F` and `U+EFB0–U+EFFF` no longer exist as RNUR provisional reservations. During the Set 1 → Set 2 migration they were dissolved into permanent space per §3.1.5 — no Set 2 destinations were assigned to them — and their Set 1 addresses now belong to the SPUCE Atlantean and Quốc âm tân tự allocations. Tier B routing no longer applies to those ranges. The remaining BMP provisional blocks (`U+F5C0–U+F5FF`, `U+F700–U+F71F`, `U+F720–U+F7FF`, `U+F820–U+F87F`) remain Tier B provisional ranges (§3.1.4, §3.3), subject to the Set 2 relocation routing described above.
+> **Migration note (BMP `???` dissolution):** The former BMP provisional blocks `U+EE60–U+EE8F` and `U+EFB0–U+EFFF` no longer exist as RNUR provisional reservations. During the Set 1 → Set 2 migration they were dissolved into permanent space per §3.1.5 — no Set 2 destinations were assigned to them — and their Set 1 addresses now belong to the SPUCE Atlantean and Quốc âm tân tự allocations. Tier B routing no longer applies to those ranges. The remaining BMP provisional open slots (`U+F5C0–U+F5FF` and `U+F820–U+F87F`) and Pogi's provisional allocation (`U+F700–U+F7FF`) remain subject to the Set 2 relocation routing described above.
 
 ##### 3.5.4 RNUR Embassy Space in SPUCE (Shared Private Use Character Encoding)
 To maintain permanent, collision-safe visibility for active Set 1 scripts within the shared SPUCE registry, RNUR holds a dedicated embassy layer inside SPUCE territory. SPUCE has formally reserved the `U+F9000`–`U+F9FFF` and `U+FB000`–`U+FBFFF` sectors for RNUR, making these ranges **permanent Tier A slots owned by RNUR** and not subject to the eviction vectors defined in §3.5.3.
 
-These sectors are tracked in `data/set1_master.csv` as permanent `OPEN_SLOT` territory — permanently reserved for RNUR, yet open for submission:
+These sectors are tracked in `data/set1_master.csv` as permanent `OPEN_SLOT` territory — permanently reserved for RNUR, yet open for submission. They are not `???` provisional territory and are not subject to Tier B Set 2 eviction.
 
 * **`U+F9000`–`U+F9FFF`** (RNUR Embassy Space in SPUCE)
 * **`U+FB000`–`U+FBFFF`** (RNUR Embassy Space in SPUCE)
 
-The Placeholder cipher is also allocated within the RNUR SPUA-A embassy space at `U+F92C0`–`U+F941F` (mirroring the RNUR Set 2 BMP PUA allocation `U+E9A0`–`U+EAFF`).
+The following Set 2 allocations have mirrors in the RNUR embassy space:
+
+| Script | Set 2 range | Set 1 embassy mirror |
+| :--- | :--- | :--- |
+| Benjamin Franklin's Phonetic Additions | `U+E820`–`U+E82F` | `U+F9000`–`U+F900F` |
+| Loopiform | `U+E830`–`U+E87F` | `U+F9010`–`U+F905F` |
+| Sulat Hiligaynon | `U+E880`–`U+E8CF` | `U+F9090`–`U+F90DF` |
+| Western Script | `U+E8D0`–`U+E91F` | `U+F90E0`–`U+F912F` |
+| Zurjon | `U+E920`–`U+E95F` | `U+FB130`–`U+FB16F` |
+| Foldian | `U+E960`–`U+E99F` | `U+FB170`–`U+FB1AF` |
+| Placeholder | `U+E9A0`–`U+EAFF` | `U+F92C0`–`U+F941F` |
 
 #### 3.5.5 Plane 15 Zone Map (SPUCE Provisional Zoning)
 

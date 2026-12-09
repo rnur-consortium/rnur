@@ -8,9 +8,8 @@ import re
 # Migration invariants (RNUR Set 1 -> Set 2 migration; SPUCE-supplied
 # allocation map represented in RNUR Set 1)
 # ============================================================================
-# SPUCE supplies these allocation definitions; RNUR represents them within its
-# own Set 1 BMP PUA interval U+EE00..U+EFFF. SPUCE does not use RNUR's Set 1 /
-# Set 2 architecture. (Inclusive sizes are end - start + 1.)
+# SPUCE allocations are the red-square records in UNIDATA/S1/Blocks.txt.
+# SPUCE does not use RNUR's Set 1 / Set 2 architecture.
 SPUCE_ALLOCATIONS = [
     ("Vulcan",            0xEE00, 0xEE2F,  48),
     ("Gallifreyan",       0xEE30, 0xEE5F,  48),
@@ -21,11 +20,72 @@ SPUCE_ALLOCATIONS = [
     ("Global Alphabet",   0xEF10, 0xEF3F,  48),
     ("Ditema",            0xEF40, 0xEF6F,  48),
     ("Quốc âm tân tự", 0xEF70, 0xEFFF, 144),
+    ("Stylistic Variant Forms", 0xF000, 0xF0FF, 256),
+    ("Phonetic Extensions-I", 0xF100, 0xF1FF, 256),
+    ("Latin Extended-I", 0xF200, 0xF2FF, 256),
+    ("Greek Extended-I", 0xF300, 0xF37F, 128),
+    ("Cyrillic Extended-I", 0xF380, 0xF3FF, 128),
+    ("Symbols and Punctuation Extended-I", 0xF400, 0xF4BF, 192),
+    ("Number Forms Extended-I", 0xF4F0, 0xF5BF, 208),
+    ("Miscellaneous Symbols Extended-I", 0xF600, 0xF6FF, 256),
+    ("Corporate Symbols", 0xF800, 0xF81F, 32),
+    ("Font Specifics", 0xF880, 0xF89F, 32),
+    ("Phonetic Extensions-II", 0xF2A00, 0xF2FFF, 1536),
+    ("Latin Extended-II", 0xF3000, 0xF33FF, 1024),
+    ("Halfwidth and Fullwidth Forms Extended-I", 0xF4E00, 0xF4FFF, 512),
+    ("Welsh Bardic", 0xF5000, 0xF502F, 48),
+    ("Mifo-Circassian", 0xF5030, 0xF507F, 80),
+    ("Formosan", 0xF5080, 0xF50BF, 64),
+    ("Pseudo-Kurdish", 0xF50C0, 0xF50EF, 48),
+    ("Enochian", 0xF50F0, 0xF510F, 32),
+    ("Litterae Ignotae", 0xF5110, 0xF512F, 32),
+    ("Theban", 0xF5130, 0xF514F, 32),
+    ("Gyorsrovas", 0xF8000, 0xF805F, 96),
+    ("Bostani", 0xF8060, 0xF80AF, 80),
+    ("New Mong", 0xF80B0, 0xF80FF, 80),
+    ("New Akha", 0xF8100, 0xF813F, 64),
+    ("Akkhara Muni", 0xF8140, 0xF817F, 64),
+    ("New Maori", 0xF8180, 0xF81AF, 48),
+    ("Placeholder", 0xF92C0, 0xF941F, 352),
+    ("Vexillology Symbols", 0xFF000, 0xFF05F, 96),
+    ("Miscellaneous Technical Extended-I", 0xFF060, 0xFF0FF, 160),
+    ("Control Pictures Extended-I", 0xFF100, 0xFF16F, 112),
+    ("Segmented Display Patterns", 0xFF170, 0xFF1FF, 144),
+    ("Dozenal Numerals", 0xFF280, 0xFF28F, 16),
+    ("Camp Dozenal Numerals", 0xFF290, 0xFF29F, 16),
+    ("Marian Sexagesimal Numerals", 0xFF2C0, 0xFF2FF, 64),
+    ("Block Elements Extended-I", 0xFF300, 0xFF3FF, 256),
+    ("Box Drawing Extended-I", 0xFF400, 0xFF5BF, 448),
+    ("Arrows Extended-I", 0xFF5C0, 0xFF5FF, 64),
+    ("Hex Byte Pictures", 0xFF600, 0xFF6FF, 256),
+    ("Control Pictures Extended-II", 0xFF700, 0xFF9FF, 768),
+    ("Astronomical Symbols", 0xFFA00, 0xFFABF, 192),
+    ("Chess Symbols Extended-I", 0xFFAC0, 0xFFBFF, 320),
+    ("Arrows Extended-II", 0xFFC00, 0xFFC2F, 48),
+    ("Rayalaka Color Symbols", 0xFFC30, 0xFFC4F, 32),
+    ("Symbols for Legacy Computing Extended-I", 0xFFC50, 0xFFDFF, 432),
+    ("Fragments", 0xFFFC0, 0xFFFEF, 48),
+    ("Plane 15 Specials", 0xFFFF0, 0xFFFFF, 16),
+    ("Plane 16 Specials", 0x10FFF0, 0x10FFFF, 16),
 ]
 SPUCE_INTERVAL = (0xEE00, 0xEFFF)
+SPUCE_INTERVAL_ALLOCATIONS = [
+    allocation for allocation in SPUCE_ALLOCATIONS
+    if SPUCE_INTERVAL[0] <= allocation[1] <= allocation[2] <= SPUCE_INTERVAL[1]
+]
+SPUCE_REGISTRY_ALLOCATIONS = [
+    # These are the SPUCE entries also represented as rows in set1_master.csv.
+    allocation for allocation in SPUCE_ALLOCATIONS
+    if allocation[0] in {
+        "Vulcan", "Gallifreyan", "Atlantean", "Valyrian", "Dovahzul",
+        "Utopian", "Global Alphabet", "Ditema", "Quốc âm tân tự",
+        "Miscellaneous Symbols Extended-I", "Enochian", "Litterae Ignotae",
+        "Theban", "Control Pictures Extended-II",
+    }
+]
 
-# The six named RNUR scripts evicted from Set 1, in original order, with their
-# original Set 1 ranges (old_start, old_end) and required Set 2 destinations.
+# RNUR scripts evicted from Set 1, in original order, with original Set 1
+# ranges (old_start, old_end) and required Set 2 destinations.
 RELOCATED_SCRIPTS = [
     ("Benjamin Franklin's Phonetic Additions", 0xEE00, 0xEE0F, 0xE820, 0xE82F),
     ("Loopiform",                              0xEE10, 0xEE5F, 0xE830, 0xE87F),
@@ -33,8 +93,25 @@ RELOCATED_SCRIPTS = [
     ("Western Script",                         0xEEE0, 0xEF2F, 0xE8D0, 0xE91F),
     ("Zurjon",                                 0xEF30, 0xEF6F, 0xE920, 0xE95F),
     ("Foldian",                                0xEF70, 0xEFAF, 0xE960, 0xE99F),
+    ("Placeholder",                            0xF5C0, 0xF71F, 0xE9A0, 0xEAFF),
 ]
-RELOCATION_DESTINATION = (0xE820, 0xE99F)
+RELOCATION_DESTINATION = (0xE820, 0xEAFF)
+
+# Set 1 embassy mirrors of the Set 2 relocated scripts. Each entry is
+# (script, Set 2 start, Set 2 end, embassy start, embassy end).
+EMBASSY_MIRRORS = [
+    ("Benjamin Franklin's Phonetic Additions", 0xE820, 0xE82F, 0xF9000, 0xF900F),
+    ("Loopiform", 0xE830, 0xE87F, 0xF9010, 0xF905F),
+    ("Sulat Hiligaynon", 0xE880, 0xE8CF, 0xF9090, 0xF90DF),
+    ("Western Script", 0xE8D0, 0xE91F, 0xF90E0, 0xF912F),
+    ("Placeholder", 0xE9A0, 0xEAFF, 0xF92C0, 0xF941F),
+    ("Zurjon", 0xE920, 0xE95F, 0xFB130, 0xFB16F),
+    ("Foldian", 0xE960, 0xE99F, 0xFB170, 0xFB1AF),
+]
+PERMANENT_EMBASSY_RANGES = (
+    (0xF9000, 0xF9FFF),
+    (0xFB000, 0xFBFFF),
+)
 
 # Alternative names used for the displaced scripts in older records.
 DISPLACED_NAME_ALIASES = {
@@ -61,13 +138,40 @@ PLACEHOLDER_SET1_RANGE = (0xF5C0, 0xF71F)
 PLACEHOLDER_SIZE = 352
 FOLDIAN_SET2_RANGE = (0xE960, 0xE99F)
 
-# The three Set 1 ranges that replace the vacated Placeholder allocation.
-# They are contiguous, non-overlapping, and cover U+F5C0-U+F71F exactly.
-# The two '???' ranges carry no name and no allocation of their own.
-FORMER_PLACEHOLDER_SUBDIVISION = [
+# The current Set 1 layout across the former Placeholder range and Pogi's
+# adjacent allocation. Pogi replaced the provisional U+F700-U+F71F segment
+# and occupies the full U+F700-U+F7FF range.
+PLACEHOLDER_AREA_LAYOUT = [
     (0xF5C0, 0xF5FF, 'PROVISIONAL_RNUR_OPEN_SLOT'),
     (0xF600, 0xF6FF, 'Miscellaneous Symbols Extended-I'),
-    (0xF700, 0xF71F, 'PROVISIONAL_RNUR_OPEN_SLOT'),
+    (0xF700, 0xF7FF, 'Pogi'),
+]
+POGI_RANGE = (0xF700, 0xF7FF)
+POGI_SIZE = 256
+PROVISIONAL_LEASE_STATUS = 'Provisional Lease / Pending Upstream Ratification'
+PROVISIONAL_OPEN_STATUS = 'Provisional Allocation / Open for Submission'
+
+# The full Set 1 areas that are or were charted as ??? territory. A named RNUR
+# allocation inside one of these areas must be a provisional lease; upstream
+# allocations and the remaining unallocated slots keep their own statuses.
+PROVISIONAL_SET1_ZONES = [
+    (0xF5C0, 0xF5FF),
+    (0xF700, 0xF7FF),
+    (0xF820, 0xF87F),
+    (0xF1D00, 0xF1EFF),
+    (0xF26B0, 0xF26FF),
+    (0xF28E0, 0xF28FF),
+    (0xF2960, 0xF29FF),
+    (0xF3400, 0xF4DFF),
+    (0xF5150, 0xF7FFF),
+    (0xF81B0, 0xF8FFF),
+    (0xFA000, 0xFAFFF),
+    (0xFC000, 0xFDFFF),
+    (0xFF200, 0xFF27F),
+    (0xFF2A0, 0xFF2BF),
+    (0xFFE00, 0xFFEFF),
+    (0xFFF00, 0xFFFBF),
+    (0x100000, 0x10FFEF),
 ]
 
 # BMP provisional open slots (PROVISIONAL_RNUR_OPEN_SLOT). These are defensive
@@ -76,8 +180,6 @@ FORMER_PLACEHOLDER_SUBDIVISION = [
 # re-list them under Tier A, or the classification contradiction returns.
 TIER_B_BMP_PROVISIONAL_RANGES = [
     (0xF5C0, 0xF5FF),
-    (0xF700, 0xF71F),
-    (0xF720, 0xF7FF),
     (0xF820, 0xF87F),
 ]
 
@@ -152,13 +254,15 @@ def check_migration_invariants(base_dir):
     2.  Inclusive range sizes (end - start + 1) match the supplied mapping.
     3.  No missing or duplicated active allocations among the required sets.
     4.  The nine SPUCE allocations cover U+EE00..U+EFFF exactly.
-    5.  No stale active Set 1 allocation for the six displaced scripts.
-    6.  Set 2 destinations are exact, ordered, and contiguous.
+    5.  No stale active Set 1 allocation for the seven relocated scripts.
+    6.  Set 2 destinations are exact, ordered, and contiguous, including
+        Placeholder after the six scripts displaced from U+EE00..U+EFFF.
     7.  The ??? reservations are not relocated into Set 2.
     8.  Former provisional RNUR reservation records are removed.
     9.  ConstantScript and other Set 2 allocations are not disturbed.
-    10. Roadmaps, CSV files, block files, and the specification agree.
-    11. The governance distinction is explicit: SPUCE supplies the incoming
+    10. All red-square SPUCE blocks and embassy mirrors match their tables.
+    11. Roadmaps, CSV files, block files, and the specification agree.
+    12. The governance distinction is explicit: SPUCE supplies the incoming
         allocation definitions, while RNUR owns the Set 1 / Set 2 architecture
         (no artifact may describe SPUCE as using RNUR's sets).
     """
@@ -177,8 +281,40 @@ def check_migration_invariants(base_dir):
     s1 = [r for r in rows if r['_set'] == 1]
     s2 = [r for r in rows if r['_set'] == 2]
 
-    # --- (2)(3) SPUCE rows: exact, sized, unique ---
-    for name, exp_s, exp_e, exp_size in SPUCE_ALLOCATIONS:
+    # A Set 1 RNUR script in any ??? zone is provisional and must be routed
+    # through the same upstream-collision policy. The embassy OPEN_SLOT ranges
+    # are deliberately outside these zones.
+    for row in s1:
+        overlaps_provisional_zone = any(
+            check_overlap(row['_start'], row['_end'], zone_start, zone_end)
+            for zone_start, zone_end in PROVISIONAL_SET1_ZONES
+        )
+        if not overlaps_provisional_zone:
+            continue
+        if row['_name'] == 'PROVISIONAL_RNUR_OPEN_SLOT':
+            if row.get('Status') != PROVISIONAL_OPEN_STATUS:
+                fail(f"Set 1 ??? slot U+{row['_start']:04X}-U+{row['_end']:04X} "
+                     f"has unexpected status {row.get('Status')!r}")
+        elif row.get('Status') != 'SPUCE Allocation' \
+                and row.get('Status') != PROVISIONAL_LEASE_STATUS:
+            fail(f"Set 1 allocation '{row['_name']}' in ??? territory must use "
+                 f"status {PROVISIONAL_LEASE_STATUS!r} unless it is an upstream SPUCE allocation")
+
+    provisional_open_rows = [
+        r for r in s1 if r['_name'] == 'PROVISIONAL_RNUR_OPEN_SLOT'
+    ]
+    for reserved in provisional_open_rows:
+        for allocation in s1:
+            if allocation is reserved or allocation['_name'] == 'PROVISIONAL_RNUR_OPEN_SLOT':
+                continue
+            if check_overlap(reserved['_start'], reserved['_end'],
+                             allocation['_start'], allocation['_end']):
+                fail(f"Set 1 ??? slot U+{reserved['_start']:04X}-"
+                     f"U+{reserved['_end']:04X} overlaps registered allocation "
+                     f"'{allocation['_name']}'; split the slot around the allocation")
+
+    # --- (2)(3) SPUCE rows represented in the Set 1 CSV: exact, sized, unique ---
+    for name, exp_s, exp_e, exp_size in SPUCE_REGISTRY_ALLOCATIONS:
         matches = [r for r in s1 if r['_name'] == name]
         if len(matches) != 1:
             fail(f"Set 1 must contain exactly one '{name}' allocation; found {len(matches)}")
@@ -195,13 +331,13 @@ def check_migration_invariants(base_dir):
     lo, hi = SPUCE_INTERVAL
     covering = [r for r in s1 if check_overlap(r['_start'], r['_end'], lo, hi)]
     covered = sorted((r['_start'], r['_end']) for r in covering)
-    expected = sorted((s, e) for _, s, e, _ in SPUCE_ALLOCATIONS)
+    expected = sorted((s, e) for _, s, e, _ in SPUCE_INTERVAL_ALLOCATIONS)
     if covered != expected:
         fail(f"Set 1 rows covering U+{lo:04X}-U+{hi:04X} are {[(f'{a:04X}', f'{b:04X}') for a, b in covered]}, "
              f"expected the nine SPUCE ranges {[(f'{a:04X}', f'{b:04X}') for a, b in expected]}")
     else:
         cursor = lo
-        for _, s, e, _ in sorted(SPUCE_ALLOCATIONS, key=lambda t: t[1]):
+        for _, s, e, _ in sorted(SPUCE_INTERVAL_ALLOCATIONS, key=lambda t: t[1]):
             if s != cursor:
                 fail(f"SPUCE coverage gap/overlap at U+{cursor:04X} (next range starts U+{s:04X})")
                 break
@@ -281,6 +417,47 @@ def check_migration_invariants(base_dir):
         if not all(CONSTANTSCRIPT_RANGE[1] < r['_start'] for r in relocated_rows):
             fail("a Set 2 relocation overlaps Constantscript")
 
+    # --- Pogi provisional Set 1 allocation ---
+    pogi_rows = [r for r in s1 if r['_name'] == 'Pogi']
+    if len(pogi_rows) != 1:
+        fail(f"Set 1 must contain exactly one 'Pogi' allocation; found {len(pogi_rows)}")
+    else:
+        pogi = pogi_rows[0]
+        if (pogi['_start'], pogi['_end']) != POGI_RANGE:
+            fail(f"Set 1 'Pogi' range is {pogi['Start_Code_Point']}-{pogi['End_Code_Point']}, "
+                 f"expected U+{POGI_RANGE[0]:04X}-U+{POGI_RANGE[1]:04X}")
+        if inclusive_size(pogi['_start'], pogi['_end']) != POGI_SIZE:
+            fail(f"Set 1 'Pogi' inclusive size is "
+                 f"{inclusive_size(pogi['_start'], pogi['_end'])}, expected {POGI_SIZE}")
+        if pogi.get('Author') != 'NONE' or pogi.get('Status') != PROVISIONAL_LEASE_STATUS \
+                or pogi.get('Flags') != 'NONE':
+            fail("Set 1 'Pogi' metadata must use Author NONE, status "
+                 f"{PROVISIONAL_LEASE_STATUS!r}, and Flags NONE")
+        description = (pogi.get('Description') or '').lower()
+        if 'abugida' not in description or 'indonesian' not in description \
+                or 'malay' not in description:
+            fail("Set 1 'Pogi' description must identify it as an abugida intended "
+                 "for Indonesian and Malay")
+
+    for embassy_start, embassy_end in PERMANENT_EMBASSY_RANGES:
+        rows = [r for r in s1 if r['_name'] == 'OPEN_SLOT'
+                and (r['_start'], r['_end']) == (embassy_start, embassy_end)]
+        if len(rows) != 1 or rows[0].get('Status') != \
+                'Permanent Allocation / Open for Submission':
+            fail(f"RNUR embassy range U+{embassy_start:04X}-U+{embassy_end:04X} "
+                 "must remain permanently allocated, not provisional ??? space")
+
+    # Every RNUR Set 1 script entered as a provisional lease follows the same
+    # upstream-collision policy, not only Pogi.
+    for row in s1:
+        if row.get('Status') != PROVISIONAL_LEASE_STATUS:
+            continue
+        description = (row.get('Description') or '').lower()
+        if any(term not in description for term in
+               ('upstream', 'overlapping allocation', 'set 2', 'relocat')):
+            fail(f"Provisional Set 1 allocation '{row['_name']}' must document "
+                 "upstream priority, overlapping-allocation eviction, and Set 2 relocation")
+
     # --- named Placeholder allocation: relocated from Set 1 to Set 2 ---
     ph_s2 = [r for r in s2 if r['_name'] == 'Placeholder']
     if len(ph_s2) != 1:
@@ -312,9 +489,9 @@ def check_migration_invariants(base_dir):
             fail(f"Set 1 still records the vacated 'Placeholder' range "
                  f"U+{PLACEHOLDER_SET1_RANGE[0]:04X}-U+{PLACEHOLDER_SET1_RANGE[1]:04X}")
 
-    # --- the vacated Set 1 range is subdivided into exactly three ranges ---
+    # --- the former Placeholder area and Pogi continuation are contiguous ---
     cursor = PLACEHOLDER_SET1_RANGE[0]
-    for sub_s, sub_e, sub_name in FORMER_PLACEHOLDER_SUBDIVISION:
+    for sub_s, sub_e, sub_name in PLACEHOLDER_AREA_LAYOUT:
         matches = [r for r in s1 if (r['_start'], r['_end']) == (sub_s, sub_e)]
         if len(matches) != 1:
             fail(f"Set 1 must contain exactly one '{sub_name}' allocation at "
@@ -331,7 +508,7 @@ def check_migration_invariants(base_dir):
                 if 'Placeholder' in (row.get('Description') or ''):
                     fail(f"Set 1 '???' range U+{sub_s:04X}-U+{sub_e:04X} still carries "
                          "the former Placeholder description")
-            else:
+            elif sub_name == 'Miscellaneous Symbols Extended-I':
                 if row.get('Author') != 'SPUCE' or row.get('Status') != 'SPUCE Allocation' \
                         or row.get('Flags') != 'SPUCE':
                     fail(f"Set 1 range U+{sub_s:04X}-U+{sub_e:04X} ('{sub_name}') is not "
@@ -341,9 +518,9 @@ def check_migration_invariants(base_dir):
             fail(f"Set 1 subdivision gap/overlap at U+{cursor:04X} "
                  f"(next range starts U+{sub_s:04X})")
         cursor = sub_e + 1
-    if cursor - 1 != PLACEHOLDER_SET1_RANGE[1]:
-        fail(f"Set 1 subdivision ends at U+{cursor - 1:04X}, expected "
-             f"U+{PLACEHOLDER_SET1_RANGE[1]:04X}")
+    if cursor - 1 != POGI_RANGE[1]:
+        fail(f"Set 1 layout ends at U+{cursor - 1:04X}, expected "
+             f"U+{POGI_RANGE[1]:04X}")
 
     # --- (10) block files consistent with the CSV registries ---
     s1_blocks_path = os.path.join(base_dir, 'UNIDATA', 'S1', 'Blocks.txt')
@@ -355,7 +532,9 @@ def check_migration_invariants(base_dir):
         fail(f"could not parse block files: {e}")
         return False
 
-    for name, exp_s, exp_e, _ in SPUCE_ALLOCATIONS:
+    for name, exp_s, exp_e, exp_size in SPUCE_ALLOCATIONS:
+        if inclusive_size(exp_s, exp_e) != exp_size:
+            fail(f"SPUCE mapping '{name}' has incorrect inclusive size")
         if (exp_s, exp_e, name) not in s1_blocks:
             fail(f"UNIDATA/S1/Blocks.txt missing block '{name}' "
                  f"({exp_s:04X}..{exp_e:04X})")
@@ -393,10 +572,42 @@ def check_migration_invariants(base_dir):
            for s, e, n in s1_blocks):
         fail("UNIDATA/S1/Blocks.txt still maps the vacated Placeholder range "
              f"{PLACEHOLDER_SET1_RANGE[0]:04X}..{PLACEHOLDER_SET1_RANGE[1]:04X}")
-    for sub_s, sub_e, sub_name in FORMER_PLACEHOLDER_SUBDIVISION:
+    for sub_s, sub_e, sub_name in PLACEHOLDER_AREA_LAYOUT:
         if (sub_s, sub_e, sub_name) not in s1_blocks:
-            fail(f"UNIDATA/S1/Blocks.txt missing the subdivision block '{sub_name}' "
+            fail(f"UNIDATA/S1/Blocks.txt missing the current Set 1 layout block '{sub_name}' "
                  f"({sub_s:04X}..{sub_e:04X})")
+    for row in s1:
+        if row.get('Status') == PROVISIONAL_LEASE_STATUS \
+                and (row['_start'], row['_end'], row['_name']) not in s1_blocks:
+            fail(f"UNIDATA/S1/Blocks.txt missing provisional Set 1 allocation "
+                 f"'{row['_name']}' ({row['_start']:04X}..{row['_end']:04X})")
+
+    mirror_relocations = {
+        (name, set2_start, set2_end)
+        for name, set2_start, set2_end, _, _ in EMBASSY_MIRRORS
+    }
+    relocated_destinations = {
+        (name, set2_start, set2_end)
+        for name, _, _, set2_start, set2_end in RELOCATED_SCRIPTS
+    }
+    if mirror_relocations != relocated_destinations:
+        fail("embassy mirror table must cover every relocated Set 2 allocation exactly")
+    embassy_ranges = []
+    for name, set2_start, set2_end, embassy_start, embassy_end in EMBASSY_MIRRORS:
+        if inclusive_size(set2_start, set2_end) != inclusive_size(embassy_start, embassy_end):
+            fail(f"embassy mirror for '{name}' does not preserve its Set 2 range size")
+        if not (0xF9000 <= embassy_start <= embassy_end <= 0xF9FFF
+                or 0xFB000 <= embassy_start <= embassy_end <= 0xFBFFF):
+            fail(f"embassy mirror for '{name}' is outside RNUR embassy space")
+        block_name = name if name == 'Placeholder' else \
+            f"{name} (RNUR Embassy Space in SPUCE)"
+        if (embassy_start, embassy_end, block_name) not in s1_blocks:
+            fail(f"UNIDATA/S1/Blocks.txt missing embassy mirror for '{name}' "
+                 f"({embassy_start:04X}..{embassy_end:04X})")
+        embassy_ranges.append((embassy_start, embassy_end, name))
+    for previous, current in zip(sorted(embassy_ranges), sorted(embassy_ranges)[1:]):
+        if check_overlap(previous[0], previous[1], current[0], current[1]):
+            fail(f"embassy mirror ranges for '{previous[2]}' and '{current[2]}' overlap")
 
     # --- (10) roadmaps and specification consistent with the registries ---
     def read_text(rel_path):
@@ -411,7 +622,7 @@ def check_migration_invariants(base_dir):
         fail(f"could not read roadmap/specification files: {e}")
         return False
 
-    for name, exp_s, exp_e, _ in SPUCE_ALLOCATIONS:
+    for name, exp_s, exp_e, _ in SPUCE_INTERVAL_ALLOCATIONS:
         if not roadmap_has_range(s1_roadmap, name, exp_s, exp_e):
             fail(f"S1 roadmap missing SPUCE entry '{name} ({exp_s:04X}-{exp_e:04X})'")
         range_str = f"`U+{exp_s:04X}`–`U+{exp_e:04X}`"
@@ -431,6 +642,13 @@ def check_migration_invariants(base_dir):
         range_str = f"`U+{new_s:04X}`–`U+{new_e:04X}`"
         if range_str not in spec:
             fail(f"core/SPECIFICATION.md missing Set 2 range {range_str}")
+    for name, set2_start, set2_end, mirror_start, mirror_end in EMBASSY_MIRRORS:
+        table_row = (
+            f"| {name} | `U+{set2_start:04X}`–`U+{set2_end:04X}` | "
+            f"`U+{mirror_start:04X}`–`U+{mirror_end:04X}` |"
+        )
+        if table_row not in spec:
+            fail(f"core/SPECIFICATION.md missing embassy mirror row for '{name}'")
     if '??? (' in s2_roadmap:
         fail("S2 roadmap charts a ??? entry; former reservations must not migrate to Set 2")
     if not roadmap_has_range(s2_roadmap, 'Constantscript',
@@ -442,20 +660,19 @@ def check_migration_invariants(base_dir):
     if 'dissolved into permanent space' not in spec:
         fail("core/SPECIFICATION.md does not document the permanent-space migration rule")
 
-    # --- (10a) Placeholder relocation: roadmaps and specification agree ---
-    # The named 'Placeholder' allocation now lives in Set 2; the Set 1 BMP grid
-    # must chart the vacated range as two ??? cells and one SPUCE cell, and the
-    # Set 2 grid must chart the relocated allocation.
+    # --- (10a) Placeholder relocation and Pogi: roadmaps/specification agree ---
+    # Placeholder now lives in Set 2; Pogi subsequently took over the former
+    # U+F700-U+F7FF provisional RNUR slot in Set 1.
     if 'Placeholder (F5C0-F71F)' in s1_roadmap:
         fail("S1 roadmap still charts the relocated 'Placeholder (F5C0-F71F)' cell")
-    for sub_s, sub_e in ((0xF5C0, 0xF5FF), (0xF700, 0xF71F)):
-        cell = f"??? ({sub_s:04X}-{sub_e:04X})"
-        if cell not in s1_roadmap:
-            fail(f"S1 roadmap is missing the ??? cell '{cell}'")
+    if "??? (F5C0-F5FF)" not in s1_roadmap:
+        fail("S1 roadmap is missing the ??? cell '??? (F5C0-F5FF)'")
     if not roadmap_has_range(s1_roadmap, 'Miscellaneous Symbols Extended-I',
                              0xF600, 0xF6FF):
         fail("S1 roadmap missing SPUCE entry "
              "'Miscellaneous Symbols Extended-I (F600-F6FF)'")
+    if not roadmap_has_range(s1_roadmap, 'Pogi', *POGI_RANGE):
+        fail("S1 roadmap missing Pogi at U+F700-U+F7FF")
     if not roadmap_has_range(s2_roadmap, 'Placeholder',
                              PLACEHOLDER_SET2_RANGE[0], PLACEHOLDER_SET2_RANGE[1]):
         fail("S2 roadmap missing the relocated entry "
@@ -464,10 +681,13 @@ def check_migration_invariants(base_dir):
     if 'Placeholder (F5C0-F71F)' in s2_roadmap:
         fail("S2 roadmap still charts the former Set 1 'Placeholder (F5C0-F71F)' cell")
     for exp_s, exp_e in (PLACEHOLDER_SET2_RANGE, (0xF5C0, 0xF5FF),
-                         (0xF600, 0xF6FF), (0xF700, 0xF71F)):
+                         (0xF600, 0xF6FF), POGI_RANGE):
         range_str = f"`U+{exp_s:04X}`–`U+{exp_e:04X}`"
         if range_str not in spec:
             fail(f"core/SPECIFICATION.md missing range {range_str}")
+    if not any(f"Pogi" in line and f"`U+{POGI_RANGE[0]:04X}`–`U+{POGI_RANGE[1]:04X}`" in line
+               for line in spec.splitlines()):
+        fail("core/SPECIFICATION.md missing Pogi's exact range")
 
     # --- (10b) Tier A/B classification of the BMP ??? gaps ---
     # Tier A covers non-provisional ranges only. The BMP PROVISIONAL_RNUR_OPEN_SLOT
@@ -486,6 +706,18 @@ def check_migration_invariants(base_dir):
         if f"U+{prov_s:04X}" not in tier_b_sec:
             fail(f"core/SPECIFICATION.md Tier B (§3.5.3.2) does not name the "
                  f"provisional range U+{prov_s:04X}-U+{prov_e:04X}")
+    for row in s1:
+        if row.get('Status') != PROVISIONAL_LEASE_STATUS:
+            continue
+        start = f"U+{row['_start']:04X}"
+        end = f"U+{row['_end']:04X}"
+        if start in tier_a_sec:
+            fail(f"core/SPECIFICATION.md Tier A wrongly claims provisional "
+                 f"Set 1 allocation '{row['_name']}'")
+        if row['_name'] not in tier_b_sec or start not in tier_b_sec \
+                or end not in tier_b_sec:
+            fail(f"core/SPECIFICATION.md Tier B does not document provisional "
+                 f"Set 1 allocation '{row['_name']}' at {start}-{end}")
 
     # --- (10c) ??? markers on the provisional BMP roadmap cells ---
     # Each Tier B (provisional) BMP gap must be rendered as ??? territory in the

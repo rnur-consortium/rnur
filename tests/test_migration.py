@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Regression tests for the RNUR Set 1 -> Set 2 migration and the SPUCE-supplied
-allocation map represented in RNUR Set 1.
+"""Regression tests for RNUR migrations, the red-square SPUCE map, and
+Set 1 provisional allocation policy.
 
 Run from the repository root:
 
@@ -39,7 +39,7 @@ class ArithmeticTests(unittest.TestCase):
     def test_spuce_ranges_cover_ee00_efff_exactly(self):
         cursor = 0xEE00
         total = 0
-        for name, start, end, size in validator.SPUCE_ALLOCATIONS:
+        for name, start, end, size in validator.SPUCE_INTERVAL_ALLOCATIONS:
             self.assertEqual(start, cursor, f"{name} leaves a gap/overlap")
             self.assertEqual(validator.inclusive_size(start, end), size,
                              f"{name} inclusive size mismatch")
@@ -54,7 +54,8 @@ class ArithmeticTests(unittest.TestCase):
             "Dovahzul": 48, "Utopian": 32, "Global Alphabet": 48,
             "Ditema": 48, "Quốc âm tân tự": 144,
         }
-        actual = {n: validator.inclusive_size(s, e) for n, s, e, _ in validator.SPUCE_ALLOCATIONS}
+        actual = {n: validator.inclusive_size(s, e)
+                  for n, s, e, _ in validator.SPUCE_INTERVAL_ALLOCATIONS}
         self.assertEqual(actual, expected)
 
     def test_set2_destinations_contiguous_sized_and_ordered(self):
@@ -65,7 +66,7 @@ class ArithmeticTests(unittest.TestCase):
                              validator.inclusive_size(old_s, old_e),
                              f"{name} changed size during relocation")
             cursor = new_e + 1
-        self.assertEqual(cursor - 1, 0xE99F)
+        self.assertEqual(cursor - 1, 0xEAFF)
 
 
 class RegistryDataTests(unittest.TestCase):
@@ -75,9 +76,9 @@ class RegistryDataTests(unittest.TestCase):
         self.s1 = csv_rows(os.path.join('data', 'set1_master.csv'))
         self.s2 = csv_rows(os.path.join('data', 'set2_sandbox.csv'))
 
-    def test_set1_contains_the_nine_spuce_allocations(self):
+    def test_set1_contains_the_spuce_rows_represented_in_the_csv(self):
         by_name = {r['Script_Name']: r for r in self.s1}
-        for name, start, end, _ in validator.SPUCE_ALLOCATIONS:
+        for name, start, end, _ in validator.SPUCE_REGISTRY_ALLOCATIONS:
             self.assertIn(name, by_name, f"missing Set 1 SPUCE row {name}")
             row = by_name[name]
             self.assertEqual(validator.parse_hex(row['Start_Code_Point']), start)
@@ -92,11 +93,14 @@ class RegistryDataTests(unittest.TestCase):
             self.assertNotIn(row['Script_Name'], forbidden)
             start = validator.parse_hex(row['Start_Code_Point'])
             end = validator.parse_hex(row['End_Code_Point'])
-            for _, old_s, old_e, _, _ in validator.RELOCATED_SCRIPTS:
+            for name, old_s, old_e, _, _ in validator.RELOCATED_SCRIPTS:
                 # every overlap with the old intervals must be a SPUCE row
                 if validator.check_overlap(start, end, old_s, old_e):
-                    self.assertIn(row['Script_Name'],
-                                  [n for n, _, _, _ in validator.SPUCE_ALLOCATIONS])
+                    allowed = ({'PROVISIONAL_RNUR_OPEN_SLOT',
+                                'Miscellaneous Symbols Extended-I', 'Pogi'}
+                               if name == 'Placeholder'
+                               else {n for n, *_ in validator.SPUCE_ALLOCATIONS})
+                    self.assertIn(row['Script_Name'], allowed)
 
     def test_former_provisional_reservations_removed(self):
         for old_s, old_e in validator.FORMER_PROVISIONAL_RANGES:
@@ -116,6 +120,38 @@ class RegistryDataTests(unittest.TestCase):
             row = by_name[name]
             self.assertEqual(validator.parse_hex(row['Start_Code_Point']), new_s)
             self.assertEqual(validator.parse_hex(row['End_Code_Point']), new_e)
+
+    def test_spuce_table_matches_every_red_square_block(self):
+        blocks_text = read(os.path.join('UNIDATA', 'S1', 'Blocks.txt'))
+        red_section = blocks_text.split(
+            '# --- SPUCE Project Allocations (🟥) ---', 1)[1].split(
+            '# --- SPUCE Project Allocations (Reserved for', 1)[0]
+        actual = {
+            (int(start, 16), int(end, 16), name)
+            for start, end, name in re.findall(
+                r'^([0-9A-Fa-f]+)\.\.([0-9A-Fa-f]+);\s*(.+?)\s*$',
+                red_section, re.M)
+        }
+        expected = {(start, end, name)
+                    for name, start, end, _ in validator.SPUCE_ALLOCATIONS}
+        self.assertEqual(actual, expected)
+
+    def test_embassy_mirrors_match_relocations_and_blocks(self):
+        for name, set2_start, set2_end, mirror_start, mirror_end \
+                in validator.EMBASSY_MIRRORS:
+            self.assertEqual(validator.inclusive_size(set2_start, set2_end),
+                             validator.inclusive_size(mirror_start, mirror_end))
+            matching_set2 = [r for r in self.s2 if r['Project_Name'] == name]
+            self.assertEqual(len(matching_set2), 1)
+            self.assertEqual(validator.parse_hex(matching_set2[0]['Start_Code_Point']),
+                             set2_start)
+            self.assertEqual(validator.parse_hex(matching_set2[0]['End_Code_Point']),
+                             set2_end)
+            block_name = name if name == 'Placeholder' else \
+                f'{name} (RNUR Embassy Space in SPUCE)'
+            self.assertIn((mirror_start, mirror_end, block_name),
+                          validator.load_blocks(os.path.join(
+                              BASE_DIR, 'UNIDATA', 'S1', 'Blocks.txt')))
 
     def test_constantscript_unchanged(self):
         rows = [r for r in self.s2 if r['Project_Name'] == 'Constantscript']
@@ -146,28 +182,29 @@ class RegistryDataTests(unittest.TestCase):
         s1_ph = [r for r in self.s1 if r['Script_Name'] == 'Placeholder']
         self.assertEqual(s1_ph, [])
 
-    def test_set1_vacated_range_is_subdivided_into_three_ranges(self):
-        """U+F5C0-U+F71F is split into ??? / SPUCE / ??? with no overlap."""
+    def test_set1_placeholder_area_and_pogi_range_are_contiguous(self):
+        """The vacated Placeholder area and Pogi occupy contiguous Set 1 ranges."""
         rows = {(validator.parse_hex(r['Start_Code_Point']),
                  validator.parse_hex(r['End_Code_Point'])): r for r in self.s1}
         expected = {
             (0xF5C0, 0xF5FF): 'PROVISIONAL_RNUR_OPEN_SLOT',
             (0xF600, 0xF6FF): 'Miscellaneous Symbols Extended-I',
-            (0xF700, 0xF71F): 'PROVISIONAL_RNUR_OPEN_SLOT',
+            (0xF700, 0xF7FF): 'Pogi',
         }
         for rng, name in expected.items():
             self.assertIn(rng, rows, f"Set 1 missing subdivision range {rng}")
             self.assertEqual(rows[rng]['Script_Name'], name)
-        # the subdivision covers the vacated range exactly, contiguously
+        # These current ranges preserve the historical split and include Pogi's
+        # subsequent allocation of the adjoining provisional Set 1 space.
         cursor = 0xF5C0
         for rng in sorted(expected):
             self.assertEqual(rng[0], cursor, "subdivision gap/overlap")
             cursor = rng[1] + 1
-        self.assertEqual(cursor - 1, 0xF71F)
+        self.assertEqual(cursor - 1, 0xF7FF)
 
     def test_set1_provisional_subdivision_uses_established_convention(self):
-        """The two ??? ranges carry no name, status or Placeholder residue."""
-        for start, end in ((0xF5C0, 0xF5FF), (0xF700, 0xF71F)):
+        """The remaining ??? range carries no name, status or Placeholder residue."""
+        for start, end in ((0xF5C0, 0xF5FF),):
             rows = [r for r in self.s1
                     if validator.parse_hex(r['Start_Code_Point']) == start
                     and validator.parse_hex(r['End_Code_Point']) == end]
@@ -178,6 +215,43 @@ class RegistryDataTests(unittest.TestCase):
             self.assertNotIn('Placeholder', row['Description'])
             self.assertNotIn('Placeholder', row['Author'])
             self.assertNotIn('Placeholder', row['Flags'])
+
+    def test_pogi_allocation_has_exact_range_and_metadata(self):
+        rows = [r for r in self.s1 if r['Script_Name'] == 'Pogi']
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        start = validator.parse_hex(row['Start_Code_Point'])
+        end = validator.parse_hex(row['End_Code_Point'])
+        self.assertEqual((start, end), (0xF700, 0xF7FF))
+        self.assertEqual(validator.inclusive_size(start, end), 256)
+        self.assertEqual(row['Status'], validator.PROVISIONAL_LEASE_STATUS)
+        self.assertIn('abugida', row['Description'].lower())
+        self.assertIn('indonesian', row['Description'].lower())
+        self.assertIn('malay', row['Description'].lower())
+        self.assertIn('Set 2', row['Description'])
+
+    def test_permanent_embassy_slots_are_not_provisional_territory(self):
+        rows = {validator.parse_hex(r['Start_Code_Point']): r
+                for r in self.s1 if r['Script_Name'] == 'OPEN_SLOT'}
+        for start, end in validator.PERMANENT_EMBASSY_RANGES:
+            self.assertIn(start, rows)
+            self.assertEqual(validator.parse_hex(rows[start]['End_Code_Point']), end)
+            self.assertEqual(rows[start]['Status'],
+                             'Permanent Allocation / Open for Submission')
+
+    def test_provisional_set1_records_are_covered_by_policy_zones(self):
+        provisional_rows = [
+            row for row in self.s1
+            if row['Status'] == validator.PROVISIONAL_LEASE_STATUS
+            or row['Script_Name'] == 'PROVISIONAL_RNUR_OPEN_SLOT'
+        ]
+        for row in provisional_rows:
+            start = validator.parse_hex(row['Start_Code_Point'])
+            end = validator.parse_hex(row['End_Code_Point'])
+            self.assertTrue(any(zone_start <= start and end <= zone_end
+                                for zone_start, zone_end
+                                in validator.PROVISIONAL_SET1_ZONES),
+                            f"{row['Script_Name']} range is missing from policy zones")
 
     def test_set1_spuce_subdivision_uses_spuce_representation(self):
         rows = [r for r in self.s1
@@ -233,10 +307,13 @@ class ArtifactConsistencyTests(unittest.TestCase):
         for s, e, n in blocks:
             if n == 'Placeholder':
                 self.assertFalse(validator.check_overlap(s, e, 0xF5C0, 0xF71F))
-        # ... and replaced by the three subdivision blocks
+        # ... and represented by the current post-relocation layout.
         self.assertIn((0xF5C0, 0xF5FF, 'PROVISIONAL_RNUR_OPEN_SLOT'), blocks)
         self.assertIn((0xF600, 0xF6FF, 'Miscellaneous Symbols Extended-I'), blocks)
-        self.assertIn((0xF700, 0xF71F, 'PROVISIONAL_RNUR_OPEN_SLOT'), blocks)
+        self.assertIn((0xF700, 0xF7FF, 'Pogi'), blocks)
+        self.assertFalse(any(validator.check_overlap(s, e, 0xF700, 0xF7FF)
+                             and name == 'PROVISIONAL_RNUR_OPEN_SLOT'
+                             for s, e, name in blocks))
 
     def test_set2_blocks_contains_relocations(self):
         blocks = validator.load_blocks(os.path.join(BASE_DIR, 'UNIDATA', 'S2', 'Blocks.txt'))
@@ -255,7 +332,7 @@ class ArtifactConsistencyTests(unittest.TestCase):
         s1 = read(os.path.join('S1', 'Roadmap', 'bmp_pua_roadmap.md'))
         s2 = read(os.path.join('S2', 'Roadmap', 'bmp_pua_roadmap.md'))
         spec = read(os.path.join('core', 'SPECIFICATION.md'))
-        for name, start, end, _ in validator.SPUCE_ALLOCATIONS:
+        for name, start, end, _ in validator.SPUCE_INTERVAL_ALLOCATIONS:
             self.assertTrue(validator.roadmap_has_range(s1, name, start, end),
                             f"S1 roadmap missing {name}")
             self.assertIn(f"`U+{start:04X}`–`U+{end:04X}`", spec)
@@ -275,11 +352,11 @@ class ArtifactConsistencyTests(unittest.TestCase):
         s1 = read(os.path.join('S1', 'Roadmap', 'bmp_pua_roadmap.md'))
         s2 = read(os.path.join('S2', 'Roadmap', 'bmp_pua_roadmap.md'))
         spec = read(os.path.join('core', 'SPECIFICATION.md'))
-        # Set 1: the vacated range is charted as ??? / SPUCE / ???
+        # Set 1: the vacated range is charted as ??? / SPUCE / Pogi.
         self.assertIn('??? (F5C0-F5FF)', s1)
-        self.assertIn('??? (F700-F71F)', s1)
         self.assertTrue(validator.roadmap_has_range(
             s1, 'Miscellaneous Symbols Extended-I', 0xF600, 0xF6FF))
+        self.assertTrue(validator.roadmap_has_range(s1, 'Pogi', 0xF700, 0xF7FF))
         self.assertNotIn('Placeholder (F5C0-F71F)', s1)
         # Set 2: the relocated allocation is charted at its new destination
         self.assertTrue(validator.roadmap_has_range(
@@ -287,7 +364,7 @@ class ArtifactConsistencyTests(unittest.TestCase):
         self.assertNotIn('Placeholder (F5C0-F71F)', s2)
         # Specification
         for start, end in ((0xE9A0, 0xEAFF), (0xF5C0, 0xF5FF),
-                           (0xF600, 0xF6FF), (0xF700, 0xF71F)):
+                           (0xF600, 0xF6FF), (0xF700, 0xF7FF)):
             self.assertIn(f"`U+{start:04X}`–`U+{end:04X}`", spec)
 
     def test_tier_classification_of_bmp_provisional_gaps(self):
@@ -542,7 +619,14 @@ class UnidataMirrorTests(unittest.TestCase):
         rows = self._data_rows(os.path.join('UNIDATA', 'S1', 'UnicodeData.txt'))
         cps = [int(r.split(';')[0], 16) for r in rows]
         self.assertFalse([c for c in cps if 0xF5C0 <= c <= 0xF71F],
-                         "Set 1 still carries the relocated BMP repertoire")
+                         "Set 1 still carries the relocated Placeholder repertoire")
+        self.assertFalse([c for c in cps if 0xF700 <= c <= 0xF7FF],
+                         "Pogi registration must not invent character assignments")
+        names = self._data_rows(os.path.join('UNIDATA', 'S1', 'NamesList.txt'))
+        self.assertFalse(
+            [line for line in names
+             if 0xF700 <= int(line.split()[0], 16) <= 0xF7FF],
+            "Pogi registration must not invent character names")
         # the separate SPUCE Plane 15 Placeholder allocation is untouched
         self.assertTrue([c for c in cps if 0xF92C0 <= c <= 0xF941F])
 
@@ -720,7 +804,7 @@ class NegativeDetectionTests(unittest.TestCase):
                 lines = f.readlines()
             with open(path, 'w', encoding='utf-8') as f:
                 for line in lines:
-                    if '1,U+F700,U+F71F,PROVISIONAL_RNUR_OPEN_SLOT' not in line:
+                    if '1,U+F700,U+F7FF,Pogi' not in line:
                         f.write(line)
         self.assertFalse(self._run_quiet(validator.check_migration_invariants, self._mutant(mutate)))
 
@@ -752,7 +836,15 @@ class NegativeDetectionTests(unittest.TestCase):
                 tmp, os.path.join('core', 'SPECIFICATION.md'),
                 'permanent structural space tracking slots of Plane 16.',
                 'permanent structural space tracking slots of Plane 16 '
-                '(including U+F720-U+F7FF).')
+                '(including U+F820-U+F87F).')
+        self.assertFalse(self._run_quiet(validator.check_migration_invariants, self._mutant(mutate)))
+
+    def test_detects_provisional_allocation_without_eviction_route(self):
+        def mutate(tmp):
+            self._replace_in_file(
+                tmp, os.path.join('data', 'set1_master.csv'),
+                "if Kreative's UCSUR or SPUCE later assigns an overlapping allocation, Pogi will be relocated to RNUR Set 2.",
+                'No upstream relocation route is stated.')
         self.assertFalse(self._run_quiet(validator.check_migration_invariants, self._mutant(mutate)))
 
     def test_detects_provisional_cell_missing_question_marks(self):
