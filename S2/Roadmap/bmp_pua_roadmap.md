@@ -167,5 +167,5 @@ The named RNUR allocation `Placeholder` was relocated from Set 1 to Set 2 under 
 | Placeholder | `F5C0–F71F` | `E9A0–EAFF` | 352 |
 
 * The destination is contiguous with, and does not overlap, the six migration destinations above: the Set 2 BMP allocations now cover `U+E000–U+E81F` (ConstantScript), `U+E820–U+E99F` (the six relocated scripts) and `U+E9A0–U+EAFF` (Placeholder).
-* The vacated Set 1 range `U+F5C0–U+F71F` is subdivided into `U+F5C0–U+F5FF` (`???` provisional territory), `U+F600–U+F6FF` (SPUCE allocation: Miscellaneous Symbols Extended-I) and `U+F700–U+F71F` (`???` provisional territory).
+* At the time of relocation, the vacated Set 1 range `U+F5C0–U+F71F` was subdivided into `U+F5C0–U+F5FF` (`???` provisional territory), `U+F600–U+F6FF` (SPUCE allocation: Miscellaneous Symbols Extended-I) and `U+F700–U+F71F` (`???` provisional territory). Pogi was subsequently allocated across `U+F700–U+F7FF` in Set 1; the corresponding Set 2 code points remain open sandbox space.
 * The open sandbox space therefore starts at `U+EB00` and continues to `U+F8FF`.
