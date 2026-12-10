@@ -210,6 +210,7 @@ F9000..F900F; Benjamin Franklin's Phonetic Additions (RNUR Embassy Space in SPUC
 F9010..F905F; Loopiform (RNUR Embassy Space in SPUCE)
 F9090..F90DF; Sulat Hiligaynon (RNUR Embassy Space in SPUCE)
 F90E0..F912F; Western Script (RNUR Embassy Space in SPUCE)
+F9420..F948F; Pogi (RNUR Embassy Mirror)
 FB130..FB16F; Zurjon (RNUR Embassy Space in SPUCE)
 FB170..FB1AF; Foldian (RNUR Embassy Space in SPUCE)
 
@@ -221,7 +222,7 @@ FB170..FB1AF; Foldian (RNUR Embassy Space in SPUCE)
 F9060..F908F; OPEN_SLOT
 F9130..F91FF; OPEN_SLOT
 F9200..F92BF; OPEN_SLOT
-F9420..F9FFF; OPEN_SLOT
+F9490..F9FFF; OPEN_SLOT
 FB000..FB12F; OPEN_SLOT
 FB1B0..FBFFF; OPEN_SLOT
 
@@ -233,7 +234,8 @@ FB1B0..FBFFF; OPEN_SLOT
 # NOTE: U+F5C0..U+F5FF was vacated by the relocation of the Placeholder
 # allocation to Set 2 (U+E9A0..U+EAFF) and remains provisional RNUR ??? space.
 # Pogi occupies U+F700..U+F76F of the former ??? territory as a provisional
-# RNUR allocation; U+F770..U+F7FF remains provisional RNUR ??? space.
+# RNUR allocation; its Plane 15 embassy mirror is U+F9420..U+F948F.
+# U+F770..U+F7FF remains provisional RNUR ??? space.
 # NOTE: U+FFF00..U+FFFBF was released by the SPUCE Fragments reduction of
 # 2026-10-19; the remaining SPUCE Fragments allocation is U+FFFC0..U+FFFEF.
 F5C0..F5FF; PROVISIONAL_RNUR_OPEN_SLOT

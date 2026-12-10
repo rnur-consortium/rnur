@@ -232,13 +232,53 @@ class RegistryDataTests(unittest.TestCase):
         self.assertIn('Set 2', row['Description'])
 
     def test_permanent_embassy_slots_are_not_provisional_territory(self):
-        rows = {validator.parse_hex(r['Start_Code_Point']): r
-                for r in self.s1 if r['Script_Name'] == 'OPEN_SLOT'}
         for start, end in validator.PERMANENT_EMBASSY_RANGES:
-            self.assertIn(start, rows)
-            self.assertEqual(validator.parse_hex(rows[start]['End_Code_Point']), end)
-            self.assertEqual(rows[start]['Status'],
-                             'Permanent Allocation / Open for Submission')
+            rows = sorted(
+                (r for r in self.s1
+                 if validator.check_overlap(
+                     validator.parse_hex(r['Start_Code_Point']),
+                     validator.parse_hex(r['End_Code_Point']), start, end)),
+                key=lambda r: validator.parse_hex(r['Start_Code_Point']))
+            cursor = start
+            for row in rows:
+                row_start = validator.parse_hex(row['Start_Code_Point'])
+                row_end = validator.parse_hex(row['End_Code_Point'])
+                self.assertEqual(row_start, cursor)
+                if row['Script_Name'] == 'OPEN_SLOT':
+                    self.assertEqual(
+                        row['Status'],
+                        'Permanent Allocation / Open for Submission')
+                else:
+                    self.assertEqual(
+                        row['Status'],
+                        validator.PERMANENT_EMBASSY_MIRROR_STATUS)
+                cursor = row_end + 1
+            self.assertEqual(cursor, end + 1)
+
+    def test_pogi_embassy_mirror_matches_set1_and_plane15_records(self):
+        rows = [r for r in self.s1
+                if r['Script_Name'] == 'Pogi (RNUR Embassy Mirror)']
+        self.assertEqual(len(rows), 1)
+        mirror = rows[0]
+        start = validator.parse_hex(mirror['Start_Code_Point'])
+        end = validator.parse_hex(mirror['End_Code_Point'])
+        self.assertEqual((start, end), validator.POGI_EMBASSY_MIRROR_RANGE)
+        self.assertEqual(
+            validator.inclusive_size(start, end),
+            validator.inclusive_size(*validator.POGI_RANGE))
+
+        blocks = validator.load_blocks(
+            os.path.join(BASE_DIR, 'UNIDATA', 'S1', 'Blocks.txt'))
+        self.assertIn(
+            (*validator.POGI_EMBASSY_MIRROR_RANGE,
+             'Pogi (RNUR Embassy Mirror)'),
+            blocks)
+        roadmap = read(os.path.join('S1', 'Roadmap', 'spua-a_roadmap.md'))
+        self.assertIn('🟧 Pogi (F9420–F948F)', roadmap)
+        spec = read(os.path.join('core', 'SPECIFICATION.md'))
+        self.assertIn(
+            '| Pogi | Set 1 `U+F700`–`U+F76F` | `U+F9420`–`U+F948F` |',
+            spec)
 
     def test_provisional_set1_records_are_covered_by_policy_zones(self):
         provisional_rows = [
@@ -628,6 +668,13 @@ class UnidataMirrorTests(unittest.TestCase):
             [line for line in names
              if 0xF700 <= int(line.split()[0], 16) <= 0xF76F],
             "Pogi registration must not invent character names")
+        self.assertFalse(
+            [c for c in cps if 0xF9420 <= c <= 0xF948F],
+            "Pogi's embassy mirror must not invent character assignments")
+        self.assertFalse(
+            [line for line in names
+             if 0xF9420 <= int(line.split()[0], 16) <= 0xF948F],
+            "Pogi's embassy mirror must not invent character names")
         # the separate SPUCE Plane 15 Placeholder allocation is untouched
         self.assertTrue([c for c in cps if 0xF92C0 <= c <= 0xF941F])
 

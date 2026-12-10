@@ -148,6 +148,8 @@ PLACEHOLDER_AREA_LAYOUT = [
 ]
 POGI_RANGE = (0xF700, 0xF76F)
 POGI_SIZE = 112
+POGI_EMBASSY_MIRROR_RANGE = (0xF9420, 0xF948F)
+PERMANENT_EMBASSY_MIRROR_STATUS = 'Permanent Allocation / RNUR Embassy Mirror'
 PROVISIONAL_LEASE_STATUS = 'Provisional Lease / Pending Upstream Ratification'
 PROVISIONAL_OPEN_STATUS = 'Provisional Allocation / Open for Submission'
 
@@ -439,13 +441,47 @@ def check_migration_invariants(base_dir):
             fail("Set 1 'Pogi' description must identify it as an abugida intended "
                  "for Indonesian and Malay")
 
+    pogi_mirror_rows = [
+        r for r in s1 if r['_name'] == 'Pogi (RNUR Embassy Mirror)'
+    ]
+    if len(pogi_mirror_rows) != 1:
+        fail("Set 1 must contain exactly one Pogi RNUR embassy mirror")
+    else:
+        mirror = pogi_mirror_rows[0]
+        if (mirror['_start'], mirror['_end']) != POGI_EMBASSY_MIRROR_RANGE:
+            fail("Pogi RNUR embassy mirror must occupy "
+                 f"U+{POGI_EMBASSY_MIRROR_RANGE[0]:04X}-"
+                 f"U+{POGI_EMBASSY_MIRROR_RANGE[1]:04X}")
+        if mirror.get('Author') != 'RNUR' or \
+                mirror.get('Status') != PERMANENT_EMBASSY_MIRROR_STATUS or \
+                mirror.get('Flags') != 'NONE':
+            fail("Pogi RNUR embassy mirror must be a permanent RNUR mirror record")
+
     for embassy_start, embassy_end in PERMANENT_EMBASSY_RANGES:
-        rows = [r for r in s1 if r['_name'] == 'OPEN_SLOT'
-                and (r['_start'], r['_end']) == (embassy_start, embassy_end)]
-        if len(rows) != 1 or rows[0].get('Status') != \
-                'Permanent Allocation / Open for Submission':
-            fail(f"RNUR embassy range U+{embassy_start:04X}-U+{embassy_end:04X} "
-                 "must remain permanently allocated, not provisional ??? space")
+        rows = sorted(
+            (r for r in s1 if check_overlap(
+                r['_start'], r['_end'], embassy_start, embassy_end)),
+            key=lambda r: r['_start'])
+        cursor = embassy_start
+        for row in rows:
+            if row['_start'] != cursor:
+                fail(f"RNUR embassy range U+{embassy_start:04X}-"
+                     f"U+{embassy_end:04X} has a gap or overlap at "
+                     f"U+{cursor:04X}")
+                break
+            if row['_name'] == 'OPEN_SLOT':
+                if row.get('Status') != \
+                        'Permanent Allocation / Open for Submission':
+                    fail("unallocated RNUR embassy space must remain permanent "
+                         "and open for submission")
+            elif row.get('Status') != PERMANENT_EMBASSY_MIRROR_STATUS:
+                fail(f"RNUR embassy allocation '{row['_name']}' must use the "
+                     "permanent embassy mirror status")
+            cursor = row['_end'] + 1
+        if cursor != embassy_end + 1:
+            fail(f"RNUR embassy range U+{embassy_start:04X}-"
+                 f"U+{embassy_end:04X} is not completely represented in "
+                 "set1_master.csv")
 
     # Every RNUR Set 1 script entered as a provisional lease follows the same
     # upstream-collision policy, not only Pogi.
@@ -605,6 +641,33 @@ def check_migration_invariants(base_dir):
             fail(f"UNIDATA/S1/Blocks.txt missing embassy mirror for '{name}' "
                  f"({embassy_start:04X}..{embassy_end:04X})")
         embassy_ranges.append((embassy_start, embassy_end, name))
+        registry_name = block_name if name != 'Placeholder' else \
+            'Placeholder (RNUR Embassy Mirror)'
+        registry_rows = [
+            row for row in s1
+            if row['_name'] == registry_name
+            and (row['_start'], row['_end']) == (embassy_start, embassy_end)
+        ]
+        if len(registry_rows) != 1 or registry_rows[0].get('Status') != \
+                PERMANENT_EMBASSY_MIRROR_STATUS:
+            fail(f"data/set1_master.csv missing permanent embassy mirror for "
+                 f"'{name}' ({embassy_start:04X}..{embassy_end:04X})")
+
+    pogi_mirror_name = 'Pogi (RNUR Embassy Mirror)'
+    if (POGI_EMBASSY_MIRROR_RANGE[0], POGI_EMBASSY_MIRROR_RANGE[1],
+            pogi_mirror_name) not in s1_blocks:
+        fail("UNIDATA/S1/Blocks.txt missing the Pogi RNUR embassy mirror")
+    if inclusive_size(*POGI_RANGE) != \
+            inclusive_size(*POGI_EMBASSY_MIRROR_RANGE):
+        fail("Pogi RNUR embassy mirror does not preserve the allocation size")
+    embassy_ranges.append((*POGI_EMBASSY_MIRROR_RANGE, 'Pogi'))
+    if not any(
+        row['_name'] == pogi_mirror_name
+        and (row['_start'], row['_end']) == POGI_EMBASSY_MIRROR_RANGE
+        for row in s1
+    ):
+        fail("data/set1_master.csv missing the Pogi RNUR embassy mirror")
+
     for previous, current in zip(sorted(embassy_ranges), sorted(embassy_ranges)[1:]):
         if check_overlap(previous[0], previous[1], current[0], current[1]):
             fail(f"embassy mirror ranges for '{previous[2]}' and '{current[2]}' overlap")
@@ -616,6 +679,7 @@ def check_migration_invariants(base_dir):
 
     try:
         s1_roadmap = read_text(os.path.join('S1', 'Roadmap', 'bmp_pua_roadmap.md'))
+        plane15_roadmap = read_text(os.path.join('S1', 'Roadmap', 'spua-a_roadmap.md'))
         s2_roadmap = read_text(os.path.join('S2', 'Roadmap', 'bmp_pua_roadmap.md'))
         spec = read_text(os.path.join('core', 'SPECIFICATION.md'))
     except Exception as e:
@@ -644,11 +708,20 @@ def check_migration_invariants(base_dir):
             fail(f"core/SPECIFICATION.md missing Set 2 range {range_str}")
     for name, set2_start, set2_end, mirror_start, mirror_end in EMBASSY_MIRRORS:
         table_row = (
-            f"| {name} | `U+{set2_start:04X}`–`U+{set2_end:04X}` | "
+            f"| {name} | Set 2 `U+{set2_start:04X}`–`U+{set2_end:04X}` | "
             f"`U+{mirror_start:04X}`–`U+{mirror_end:04X}` |"
         )
         if table_row not in spec:
             fail(f"core/SPECIFICATION.md missing embassy mirror row for '{name}'")
+    pogi_mirror_spec_row = (
+        f"| Pogi | Set 1 `U+{POGI_RANGE[0]:04X}`–`U+{POGI_RANGE[1]:04X}` | "
+        f"`U+{POGI_EMBASSY_MIRROR_RANGE[0]:04X}`–"
+        f"`U+{POGI_EMBASSY_MIRROR_RANGE[1]:04X}` |"
+    )
+    if pogi_mirror_spec_row not in spec:
+        fail("core/SPECIFICATION.md missing the Pogi embassy mirror row")
+    if "🟧 Pogi (F9420–F948F)" not in plane15_roadmap:
+        fail("S1 Plane 15 roadmap missing Pogi at U+F9420-U+F948F")
     if '??? (' in s2_roadmap:
         fail("S2 roadmap charts a ??? entry; former reservations must not migrate to Set 2")
     if not roadmap_has_range(s2_roadmap, 'Constantscript',

@@ -689,7 +689,8 @@ Plane 15 is provisionally zoned by SPUCE into the thirteen sectors below. Two of
     <tr>
       <td align="center"><b>F94xx</b></td>
       <td colspan="2" align="center">🟧 Placeholder (F9400–F941F)</td>
-      <td colspan="14" align="center">(F9420–F94FF)</td>
+      <td colspan="7" align="center">🟧 Pogi (F9420–F948F)</td>
+      <td colspan="7" align="center">(F9490–F94FF)</td>
     </tr>
     <tr>
       <td align="center"><b>F95xx</b></td>

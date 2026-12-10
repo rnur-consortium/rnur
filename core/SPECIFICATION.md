@@ -125,7 +125,7 @@ At the time of the relocation, the vacated Set 1 range was subdivided into three
 * **U+F5C0–U+F5FF**: PROVISIONAL_RNUR_OPEN_SLOT (`???`).
 * **U+F820–U+F87F**: PROVISIONAL_RNUR_OPEN_SLOT.
 * **`U+F770`–`U+F7FF`**: PROVISIONAL_RNUR_OPEN_SLOT (`???`).
-* **Pogi — U+F700–U+F76F**: 112 code points; provisional RNUR Set 1 allocation; abugida intended for Indonesian and Malay. No individual character assignments or mappings are registered. If Kreative's UCSUR or SPUCE later allocates overlapping code points, Pogi is subject to Set 2 relocation under the upstream-authority hierarchy and Eviction Clause.
+* **Pogi — U+F700–U+F76F**: 112 code points; provisional RNUR Set 1 allocation; abugida intended for Indonesian and Malay. Its permanent RNUR embassy mirror is at `U+F9420`–`U+F948F` (§3.5.4). No individual character assignments or mappings are registered. If Kreative's UCSUR or SPUCE later allocates overlapping code points, Pogi's provisional Set 1 allocation is subject to Set 2 relocation under the upstream-authority hierarchy and Eviction Clause.
 
 #### 3.1.5 Permanent-Space Migration Rule for `???` Reservations
 
@@ -217,22 +217,23 @@ This tier applies to sectors explicitly designated as Provisional RNUR Territory
 ##### 3.5.4 RNUR Embassy Space in SPUCE (Shared Private Use Character Encoding)
 To maintain permanent, collision-safe visibility for active Set 1 scripts within the shared SPUCE registry, RNUR holds a dedicated embassy layer inside SPUCE territory. SPUCE has formally reserved the `U+F9000`–`U+F9FFF` and `U+FB000`–`U+FBFFF` sectors for RNUR, making these ranges **permanent Tier A slots owned by RNUR** and not subject to the eviction vectors defined in §3.5.3.
 
-These sectors are tracked in `data/set1_master.csv` as permanent `OPEN_SLOT` territory — permanently reserved for RNUR, yet open for submission. They are not `???` provisional territory and are not subject to Tier B Set 2 eviction.
+These sectors are tracked in `data/set1_master.csv` as permanent RNUR embassy territory. Unassigned portions are permanent `OPEN_SLOT` territory open for submission; registered mirrors such as Pogi are recorded separately. They are not `???` provisional territory and are not subject to Tier B Set 2 eviction.
 
 * **`U+F9000`–`U+F9FFF`** (RNUR Embassy Space in SPUCE)
 * **`U+FB000`–`U+FBFFF`** (RNUR Embassy Space in SPUCE)
 
-The following Set 2 allocations have mirrors in the RNUR embassy space:
+The following RNUR allocations have mirrors in the embassy space. The first seven are Set 2 relocations; Pogi remains in Set 1:
 
-| Script | Set 2 range | Set 1 embassy mirror |
+| Script | Source allocation | Set 1 embassy mirror |
 | :--- | :--- | :--- |
-| Benjamin Franklin's Phonetic Additions | `U+E820`–`U+E82F` | `U+F9000`–`U+F900F` |
-| Loopiform | `U+E830`–`U+E87F` | `U+F9010`–`U+F905F` |
-| Sulat Hiligaynon | `U+E880`–`U+E8CF` | `U+F9090`–`U+F90DF` |
-| Western Script | `U+E8D0`–`U+E91F` | `U+F90E0`–`U+F912F` |
-| Zurjon | `U+E920`–`U+E95F` | `U+FB130`–`U+FB16F` |
-| Foldian | `U+E960`–`U+E99F` | `U+FB170`–`U+FB1AF` |
-| Placeholder | `U+E9A0`–`U+EAFF` | `U+F92C0`–`U+F941F` |
+| Benjamin Franklin's Phonetic Additions | Set 2 `U+E820`–`U+E82F` | `U+F9000`–`U+F900F` |
+| Loopiform | Set 2 `U+E830`–`U+E87F` | `U+F9010`–`U+F905F` |
+| Sulat Hiligaynon | Set 2 `U+E880`–`U+E8CF` | `U+F9090`–`U+F90DF` |
+| Western Script | Set 2 `U+E8D0`–`U+E91F` | `U+F90E0`–`U+F912F` |
+| Zurjon | Set 2 `U+E920`–`U+E95F` | `U+FB130`–`U+FB16F` |
+| Foldian | Set 2 `U+E960`–`U+E99F` | `U+FB170`–`U+FB1AF` |
+| Placeholder | Set 2 `U+E9A0`–`U+EAFF` | `U+F92C0`–`U+F941F` |
+| Pogi | Set 1 `U+F700`–`U+F76F` | `U+F9420`–`U+F948F` |
 
 #### 3.5.5 Plane 15 Zone Map (SPUCE Provisional Zoning)
 
