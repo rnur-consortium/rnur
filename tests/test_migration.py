@@ -183,19 +183,20 @@ class RegistryDataTests(unittest.TestCase):
         self.assertEqual(s1_ph, [])
 
     def test_set1_placeholder_area_and_pogi_range_are_contiguous(self):
-        """The vacated Placeholder area and Pogi occupy contiguous Set 1 ranges."""
+        """Pogi uses only F700-F76F; the following space remains provisional."""
         rows = {(validator.parse_hex(r['Start_Code_Point']),
                  validator.parse_hex(r['End_Code_Point'])): r for r in self.s1}
         expected = {
             (0xF5C0, 0xF5FF): 'PROVISIONAL_RNUR_OPEN_SLOT',
             (0xF600, 0xF6FF): 'Miscellaneous Symbols Extended-I',
-            (0xF700, 0xF7FF): 'Pogi',
+            (0xF700, 0xF76F): 'Pogi',
+            (0xF770, 0xF7FF): 'PROVISIONAL_RNUR_OPEN_SLOT',
         }
         for rng, name in expected.items():
             self.assertIn(rng, rows, f"Set 1 missing subdivision range {rng}")
             self.assertEqual(rows[rng]['Script_Name'], name)
-        # These current ranges preserve the historical split and include Pogi's
-        # subsequent allocation of the adjoining provisional Set 1 space.
+        # These ranges preserve the old Placeholder span while keeping
+        # unallocated points after Pogi provisional.
         cursor = 0xF5C0
         for rng in sorted(expected):
             self.assertEqual(rng[0], cursor, "subdivision gap/overlap")
@@ -204,7 +205,7 @@ class RegistryDataTests(unittest.TestCase):
 
     def test_set1_provisional_subdivision_uses_established_convention(self):
         """The remaining ??? range carries no name, status or Placeholder residue."""
-        for start, end in ((0xF5C0, 0xF5FF),):
+        for start, end in ((0xF5C0, 0xF5FF), (0xF770, 0xF7FF)):
             rows = [r for r in self.s1
                     if validator.parse_hex(r['Start_Code_Point']) == start
                     and validator.parse_hex(r['End_Code_Point']) == end]
@@ -222,8 +223,8 @@ class RegistryDataTests(unittest.TestCase):
         row = rows[0]
         start = validator.parse_hex(row['Start_Code_Point'])
         end = validator.parse_hex(row['End_Code_Point'])
-        self.assertEqual((start, end), (0xF700, 0xF7FF))
-        self.assertEqual(validator.inclusive_size(start, end), 256)
+        self.assertEqual((start, end), (0xF700, 0xF76F))
+        self.assertEqual(validator.inclusive_size(start, end), 112)
         self.assertEqual(row['Status'], validator.PROVISIONAL_LEASE_STATUS)
         self.assertIn('abugida', row['Description'].lower())
         self.assertIn('indonesian', row['Description'].lower())
@@ -310,10 +311,8 @@ class ArtifactConsistencyTests(unittest.TestCase):
         # ... and represented by the current post-relocation layout.
         self.assertIn((0xF5C0, 0xF5FF, 'PROVISIONAL_RNUR_OPEN_SLOT'), blocks)
         self.assertIn((0xF600, 0xF6FF, 'Miscellaneous Symbols Extended-I'), blocks)
-        self.assertIn((0xF700, 0xF7FF, 'Pogi'), blocks)
-        self.assertFalse(any(validator.check_overlap(s, e, 0xF700, 0xF7FF)
-                             and name == 'PROVISIONAL_RNUR_OPEN_SLOT'
-                             for s, e, name in blocks))
+        self.assertIn((0xF700, 0xF76F, 'Pogi'), blocks)
+        self.assertIn((0xF770, 0xF7FF, 'PROVISIONAL_RNUR_OPEN_SLOT'), blocks)
 
     def test_set2_blocks_contains_relocations(self):
         blocks = validator.load_blocks(os.path.join(BASE_DIR, 'UNIDATA', 'S2', 'Blocks.txt'))
@@ -356,7 +355,8 @@ class ArtifactConsistencyTests(unittest.TestCase):
         self.assertIn('??? (F5C0-F5FF)', s1)
         self.assertTrue(validator.roadmap_has_range(
             s1, 'Miscellaneous Symbols Extended-I', 0xF600, 0xF6FF))
-        self.assertTrue(validator.roadmap_has_range(s1, 'Pogi', 0xF700, 0xF7FF))
+        self.assertTrue(validator.roadmap_has_range(s1, 'Pogi', 0xF700, 0xF76F))
+        self.assertIn('??? (F770-F7FF)', s1)
         self.assertNotIn('Placeholder (F5C0-F71F)', s1)
         # Set 2: the relocated allocation is charted at its new destination
         self.assertTrue(validator.roadmap_has_range(
@@ -364,7 +364,8 @@ class ArtifactConsistencyTests(unittest.TestCase):
         self.assertNotIn('Placeholder (F5C0-F71F)', s2)
         # Specification
         for start, end in ((0xE9A0, 0xEAFF), (0xF5C0, 0xF5FF),
-                           (0xF600, 0xF6FF), (0xF700, 0xF7FF)):
+                           (0xF600, 0xF6FF), (0xF700, 0xF76F),
+                           (0xF770, 0xF7FF)):
             self.assertIn(f"`U+{start:04X}`–`U+{end:04X}`", spec)
 
     def test_tier_classification_of_bmp_provisional_gaps(self):
@@ -620,12 +621,12 @@ class UnidataMirrorTests(unittest.TestCase):
         cps = [int(r.split(';')[0], 16) for r in rows]
         self.assertFalse([c for c in cps if 0xF5C0 <= c <= 0xF71F],
                          "Set 1 still carries the relocated Placeholder repertoire")
-        self.assertFalse([c for c in cps if 0xF700 <= c <= 0xF7FF],
+        self.assertFalse([c for c in cps if 0xF700 <= c <= 0xF76F],
                          "Pogi registration must not invent character assignments")
         names = self._data_rows(os.path.join('UNIDATA', 'S1', 'NamesList.txt'))
         self.assertFalse(
             [line for line in names
-             if 0xF700 <= int(line.split()[0], 16) <= 0xF7FF],
+             if 0xF700 <= int(line.split()[0], 16) <= 0xF76F],
             "Pogi registration must not invent character names")
         # the separate SPUCE Plane 15 Placeholder allocation is untouched
         self.assertTrue([c for c in cps if 0xF92C0 <= c <= 0xF941F])
@@ -804,7 +805,7 @@ class NegativeDetectionTests(unittest.TestCase):
                 lines = f.readlines()
             with open(path, 'w', encoding='utf-8') as f:
                 for line in lines:
-                    if '1,U+F700,U+F7FF,Pogi' not in line:
+                    if '1,U+F700,U+F76F,Pogi' not in line:
                         f.write(line)
         self.assertFalse(self._run_quiet(validator.check_migration_invariants, self._mutant(mutate)))
 

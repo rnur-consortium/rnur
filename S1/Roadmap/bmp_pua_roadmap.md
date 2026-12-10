@@ -5,7 +5,7 @@ This matrix maps out allocations visually across the 16-column boundaries of the
 * 🟪 = **Core CSUR / Shared Allocations** (Purple)
 * 🟩 = **UCSUR-Only Allocations** (Green)
 * 🟥 = **SPUCE Project Allocations** (Red)
-* 🟧 = **RNUR Set 1 Allocations** (Orange) — the former `Placeholder` allocation (`U+F5C0–U+F71F`) was relocated to Set 2 (`U+E9A0–U+EAFF`) in the 2026-10-22 SPUCE allocation update; Pogi is now allocated at `U+F700–U+F7FF`.
+* 🟧 = **RNUR Set 1 Allocations** (Orange) — the former `Placeholder` allocation (`U+F5C0–U+F71F`) was relocated to Set 2 (`U+E9A0–U+EAFF`) in the 2026-10-22 SPUCE allocation update; Pogi is now allocated at `U+F700–U+F76F`.
 
 ---
 
@@ -188,7 +188,8 @@ This matrix maps out allocations visually across the 16-column boundaries of the
     </tr>
     <tr>
       <td align="center"><b>F7xx</b></td>
-      <td colspan="16" align="center">🟧 Pogi (F700-F7FF)</td>
+      <td colspan="7" align="center">🟧 Pogi (F700-F76F)</td>
+      <td colspan="9" align="center">??? (F770-F7FF)</td>
     </tr>
     <tr>
       <td align="center"><b>F8xx</b></td>
@@ -212,11 +213,11 @@ To ensure predictable layout boundaries for secondary forks and peer registry co
 | Registry State | Visual Notation | Global Technical Implementation & Developer Impact |
 | :--- | :--- | :--- |
 | **Truly Unassigned** | *Empty / Unallocated Space* | **Permanent RNUR Set 1 Sandbox Territory.** This space is permanently explicitly preserved as open, neutral territory within the global Set 1 framework. Because no defensive fences are built or temporary scripts mapped here, it serves as a permanent sanctuary for external custom font forks or uncoordinated local scripts. |
-| **Reserved Space** | `???` | **Provisional RNUR Set 1 Lease Territory.** These ranges are tracked by RNUR while their upstream allocation remains unsettled. RNUR may register provisional allocations within them; if Kreative's UCSUR or SPUCE later claims overlapping code points, the RNUR allocation is relocated to Set 2 under the Eviction Clause. Since the Set 1 → Set 2 migration, the BMP interval **`U+EE00–U+EFFF` is no longer `???` territory**: it is fully allocated to the nine SPUCE scripts charted above. The remaining BMP `???` slots include `U+F5C0–U+F5FF` and `U+F820–U+F87F`; Pogi now occupies the former `U+F700–U+F7FF` slot provisionally.|
+| **Reserved Space** | `???` | **Provisional RNUR Set 1 Lease Territory.** These ranges are tracked by RNUR while their upstream allocation remains unsettled. RNUR may register provisional allocations within them; if Kreative's UCSUR or SPUCE later claims overlapping code points, the RNUR allocation is relocated to Set 2 under the Eviction Clause. Since the Set 1 → Set 2 migration, the BMP interval **`U+EE00–U+EFFF` is no longer `???` territory**: it is fully allocated to the nine SPUCE scripts charted above. The remaining BMP `???` slots include `U+F5C0–U+F5FF`, `U+F770–U+F7FF`, and `U+F820–U+F87F`; Pogi provisionally occupies `U+F700–U+F76F`.|
 
 ### 2. Micro-Level Breakdown: Why the `???` Range is "Provisional RNUR / Unencoded (U)CSUR/SPUCE"
 
-The remaining provisional BMP ranges include **`U+F5C0–F5FF`** and **`U+F820–F87F`**. RNUR may also place a provisional allocation in `???` territory, as with Pogi at `U+F700–U+F7FF`; such allocations remain subject to the upstream-collision eviction policy.
+The remaining provisional BMP ranges include **`U+F5C0–F5FF`**, **`U+F770–F7FF`**, and **`U+F820–U+F87F`**. RNUR may also place a provisional allocation in `???` territory, as with Pogi at `U+F700–U+F76F`; such allocations remain subject to the upstream-collision eviction policy.
 
 * **Provisional RNUR Stewardship:** This real estate functions explicitly as **RNUR Set 1 space for now**. It is actively tracked and defended by the registry to anchor incoming community scripts, operating under a temporary lease paradigm.
 * **Upstream Vacuum:** While under RNUR stewardship, this space remains unclaimed by an upstream repertoire. An RNUR allocation may be registered there provisionally without inventing character assignments; if **Kreative's UCSUR** or **SPUCE** later claims overlapping code points, the RNUR allocation moves to Set 2.
@@ -258,7 +259,7 @@ The SPUCE allocation update moved the named RNUR allocation `Placeholder` out of
 | :--- | :--- | :--- |
 | `U+F5C0–U+F5FF` | `???` | Provisional RNUR open slot — SPUCE has not assigned this range to another block yet. |
 | `U+F600–U+F6FF` | SPUCE allocation | Miscellaneous Symbols Extended-I. |
-| `U+F700–U+F71F` | `???` at the time | Later included within Pogi's provisional Set 1 allocation at `U+F700–U+F7FF`; see the allocation record below. |
+| `U+F700–U+F71F` | `???` at the time | Later included within Pogi's provisional Set 1 allocation at `U+F700–U+F76F`; see the allocation record below. |
 
 | Script | Former Set 1 range | Set 2 range | Size |
 | :--- | :--- | :--- | ---: |
@@ -273,6 +274,6 @@ The SPUCE allocation update moved the named RNUR allocation `Placeholder` out of
 
 | Script | Set 1 range | Size | Script type | Intended languages |
 | :--- | :--- | ---: | :--- | :--- |
-| Pogi | `U+F700–U+F7FF` | 256 | Abugida | Indonesian and Malay |
+| Pogi | `U+F700–U+F76F` | 112 | Abugida | Indonesian and Malay |
 
-Pogi occupies Set 1 `???` territory provisionally. No character repertoire or individual codepoint assignments are registered. If Kreative's UCSUR or SPUCE later allocates overlapping code points, Pogi is subject to Set 2 relocation under the upstream-authority hierarchy.
+Pogi occupies part of Set 1 `???` territory provisionally. The remaining range `U+F770–U+F7FF` stays available as `???` space. No character repertoire or individual codepoint assignments are registered. If Kreative's UCSUR or SPUCE later allocates overlapping code points, Pogi is subject to Set 2 relocation under the upstream-authority hierarchy.

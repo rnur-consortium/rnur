@@ -33,7 +33,7 @@ allocation from Set 1 `U+F5C0–U+F71F` to Set 2 `U+E9A0–U+EAFF` and the
 three-range subdivision of the vacated Set 1 interval, the complete red-square
 SPUCE block map, all seven ordered relocations including `Placeholder`, the
 Set 2-to-embassy mirror table, Pogi's provisional allocation at
-`U+F700–U+F7FF`, and agreement between the CSVs,
+`U+F700–U+F76F` (112 codepoints), and agreement between the CSVs,
 `UNIDATA/*/Blocks.txt`, the roadmaps, and `core/SPECIFICATION.md`.
 Any RNUR Set 1 script registered in `???` territory is a provisional lease
 subject to Set 2 eviction on an upstream collision; the permanent RNUR embassy

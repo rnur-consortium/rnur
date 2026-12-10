@@ -138,16 +138,16 @@ PLACEHOLDER_SET1_RANGE = (0xF5C0, 0xF71F)
 PLACEHOLDER_SIZE = 352
 FOLDIAN_SET2_RANGE = (0xE960, 0xE99F)
 
-# The current Set 1 layout across the former Placeholder range and Pogi's
-# adjacent allocation. Pogi replaced the provisional U+F700-U+F71F segment
-# and occupies the full U+F700-U+F7FF range.
+# The current Set 1 layout across the former Placeholder range and adjacent
+# provisional space, with Pogi occupying U+F700-U+F76F.
 PLACEHOLDER_AREA_LAYOUT = [
     (0xF5C0, 0xF5FF, 'PROVISIONAL_RNUR_OPEN_SLOT'),
     (0xF600, 0xF6FF, 'Miscellaneous Symbols Extended-I'),
-    (0xF700, 0xF7FF, 'Pogi'),
+    (0xF700, 0xF76F, 'Pogi'),
+    (0xF770, 0xF7FF, 'PROVISIONAL_RNUR_OPEN_SLOT'),
 ]
-POGI_RANGE = (0xF700, 0xF7FF)
-POGI_SIZE = 256
+POGI_RANGE = (0xF700, 0xF76F)
+POGI_SIZE = 112
 PROVISIONAL_LEASE_STATUS = 'Provisional Lease / Pending Upstream Ratification'
 PROVISIONAL_OPEN_STATUS = 'Provisional Allocation / Open for Submission'
 
@@ -518,9 +518,9 @@ def check_migration_invariants(base_dir):
             fail(f"Set 1 subdivision gap/overlap at U+{cursor:04X} "
                  f"(next range starts U+{sub_s:04X})")
         cursor = sub_e + 1
-    if cursor - 1 != POGI_RANGE[1]:
+    if cursor - 1 != PLACEHOLDER_AREA_LAYOUT[-1][1]:
         fail(f"Set 1 layout ends at U+{cursor - 1:04X}, expected "
-             f"U+{POGI_RANGE[1]:04X}")
+             f"U+{PLACEHOLDER_AREA_LAYOUT[-1][1]:04X}")
 
     # --- (10) block files consistent with the CSV registries ---
     s1_blocks_path = os.path.join(base_dir, 'UNIDATA', 'S1', 'Blocks.txt')
@@ -661,8 +661,8 @@ def check_migration_invariants(base_dir):
         fail("core/SPECIFICATION.md does not document the permanent-space migration rule")
 
     # --- (10a) Placeholder relocation and Pogi: roadmaps/specification agree ---
-    # Placeholder now lives in Set 2; Pogi subsequently took over the former
-    # U+F700-U+F7FF provisional RNUR slot in Set 1.
+    # Placeholder now lives in Set 2; Pogi occupies U+F700-U+F76F, with
+    # U+F770-U+F7FF remaining provisional RNUR open space in Set 1.
     if 'Placeholder (F5C0-F71F)' in s1_roadmap:
         fail("S1 roadmap still charts the relocated 'Placeholder (F5C0-F71F)' cell")
     if "??? (F5C0-F5FF)" not in s1_roadmap:
@@ -672,7 +672,7 @@ def check_migration_invariants(base_dir):
         fail("S1 roadmap missing SPUCE entry "
              "'Miscellaneous Symbols Extended-I (F600-F6FF)'")
     if not roadmap_has_range(s1_roadmap, 'Pogi', *POGI_RANGE):
-        fail("S1 roadmap missing Pogi at U+F700-U+F7FF")
+        fail("S1 roadmap missing Pogi at U+F700-U+F76F")
     if not roadmap_has_range(s2_roadmap, 'Placeholder',
                              PLACEHOLDER_SET2_RANGE[0], PLACEHOLDER_SET2_RANGE[1]):
         fail("S2 roadmap missing the relocated entry "
