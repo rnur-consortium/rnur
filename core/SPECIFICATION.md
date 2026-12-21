@@ -50,7 +50,13 @@ Set 1 is globally unique, permanent, and strictly immutable once allocated. Char
 
 #### Set 2+ : The Parallel Sandbox Layers
 
-Sets 2 and beyond operate as completely isolated virtual environments. These layers allow font engineers, layout pre-processors, and application engines to mirror standard PUA spaces locally or within specific software ecosystems without threatening the structural integrity or clean string-parsing of the Global Consensus Layer.
+Sets 2 and beyond operate as completely isolated virtual environments. These layers allow font engineers, layout pre-processors, and application engines to mirror standard PUA spaces locally or within specific software ecosystems without threatening the structural integrity or clean string-parsing of the Global Consensus Layer. Set 10 is the documented exception described below: it is an external-agreement layer, not a sandbox.
+
+#### Set 10: The External Private-Use Agreement Layer
+
+Set 10 records Kreative Software Private Use Area (KSPUA) allocations as independent `(10, C)` coordinate pairs. `C` is the original KSPUA code point; Set 10 adds a set layer without renumbering or relocating the source character. KSPUA identity, allocation history, names, mappings, and notes are preserved as published by the KSPUA source. Set 10 is not merged into Set 1, UCSUR, or SPUCE, and it does not claim the SPUCE embassy space or any Set 1/Set 2 allocation merely because scalar code point values coincide.
+
+The registered Set 10 blocks are `U+F600–U+F61F`, `U+F700–U+F7FF`, `U+F800–U+F89F`, `U+FF000–U+FF0FF`, and `U+FF100–U+FF1FF`. The assignments page also documents `U+FFC00–U+FFCFF` in SPUA-B; that range has no KSPUA block page and is recorded only as a source/scope note, not as a Set 10 registration. The master index and full assigned-character inventory are in `S10/allocations.md`, the roadmaps are `S10/bmp_pua_roadmap.md` and `S10/spua-a_roadmap.md`, and the Unicode-style data is in `UNIDATA/S10/`.
 
 ## 3. Allocation Maps & Segment Strategy
 
@@ -182,6 +188,8 @@ Sets 2+ are completely exempt from structural block categories, provisional trac
 This unrestricted total allocation model allows Sets 2+ to accommodate broad-spectrum fallback routing, high-density character transcoding, and custom font mapping overflows without polluting active Set 1 layout tracks.
 
 As of the SPUCE allocation update of 2026-10-22, the active Set 2 BMP allocations are: ConstantScript (`U+E000`–`U+E81F`, unchanged), the six relocated RNUR scripts (`U+E820`–`U+E99F`, see §3.1.2), and the relocated Placeholder allocation (`U+E9A0`–`U+EAFF`, see §3.1.3), with `U+EB00`–`U+F8FF` remaining open sandbox space. The dissolved `???` reservations from Set 1 are deliberately absent: no Set 2 record represents them as allocations or reservations.
+
+Set 10 is not part of this unrestricted sandbox model. Its five source-derived blocks and their exact boundaries are documented in `S10/` and `UNIDATA/S10/`; overlapping scalar values in other sets or registries remain distinct coordinate records.
 
 ---
 

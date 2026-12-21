@@ -1,0 +1,37 @@
+# Blocks-KSPUA-RNUR.txt
+# Date: 2026-12-21, 00:00:00
+#
+# Reddit Neographical Unicode Registry Character Database
+# Maintained by Registry Architecture / Nexus Tribarixa
+# For documentation, see https://github.com/nexustribarixa-redaamakrane/rnur
+#
+# NOTE: This file is for Set 10 of RNUR.
+# NOTE: KSPUA keeps its original identity; no Set 1, UCSUR, or SPUCE merge is
+#       performed. RNUR coordinates are (10, C); C is the original code point.
+#
+# Format:
+# Start Code..End Code; Block Name
+#
+# This file registers only the five documented KSPUA allocation blocks with
+# their actual boundaries. It deliberately does not register broad PUA ranges
+# such as U+E000..U+F8FF or U+F0000..U+10FFFF as KSPUA blocks.
+#
+# ================================================
+
+# --- BMP PUA (🟣) ---
+F600..F61F; Kreative Software Private Use-F6
+F700..F7FF; Kreative Software Private Use-F7
+F800..F89F; Kreative Software Private Use-F8
+# F800..F80F are included here because the dedicated block page and KSPUA
+# index give F800..F89F. The assignments page heading F810..F89F is a source
+# discrepancy, not a narrower S10 block boundary.
+
+# --- SPUA-A / Plane 15 (🟣) ---
+FF000..FF0FF; Kreative Software Private Use-FF0
+FF100..FF1FF; Kreative Software Private Use-FF1
+# Unassigned positions within these block boundaries are documented in
+# S10/spua-a_roadmap.md. They are not separate blocks and are not removed from
+# the enclosing allocation block.
+# U+FFC00..U+FFCFF (SPUA-B) is out of S10 scope and is not registered here.
+
+# EOF

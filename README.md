@@ -11,6 +11,12 @@ End_Code_Point)`. The CSV records also contain a script/project name, owner,
 status, description, and (for Set 1) flags. These files are registry data,
 not a Unicode font, encoder, shaping engine, or allocation service.
 
+Set 10 (S10) is documented separately in `S10/` and `UNIDATA/S10/`; it has no
+CSV sheet. S10 mirrors Kreative Software Private Use Area (KSPUA) allocations
+as independent `(10, C)` coordinates, preserving the original KSPUA code
+points, names, mappings, and notes without merging them into Set 1, UCSUR, or
+SPUCE.
+
 ## Validate the local sheets
 
 Requirements: Python 3; only the standard library is used.
@@ -56,8 +62,9 @@ build fonts, or perform an eviction/migration.
 
 The repository ships regression tests for the SPUCE-supplied allocations
 represented in RNUR Set 1, the six Set 2
-relocations, the permanent-space handling of the former `???` ranges, and the
-`Placeholder` relocation into Set 2:
+relocations, the permanent-space handling of the former `???` ranges, the
+`Placeholder` relocation into Set 2, and the internal consistency of the S10
+KSPUA documentation and Unicode-style data:
 
 ```powershell
 py -m unittest discover -s tests -v
@@ -71,7 +78,9 @@ describes policy; `tools/validator.py` only performs local range checks and
 does not implement automatic relocation or rewrite font metrics. The GitHub
 Actions workflow contains its own inline overlap check over the two CSV files;
 it is separate from the Python validator and is not an upstream-collision
-service.
+service. Neither check reads S10 files; S10 documentation/data consistency is
+covered by `tests/test_s10.py`, which the workflow runs through unittest
+discovery.
 
 Before proposing a range, inspect both CSVs and the relevant roadmap under
 `S1/` or `S2/`. The validator only checks local overlaps; it cannot establish
@@ -82,10 +91,13 @@ authority.
 
 - `data/` — Set 1 and Set 2 CSV snapshots.
 - `S1/`, `S2/` — set-specific roadmaps and supporting documents.
+- `S10/` — Set 10 KSPUA master index/full character inventory and BMP/SPUA-A
+  roadmaps.
 - `core/` — registry specifications.
-- `UNIDATA/` — mirrored Unicode data and provenance.
+- `UNIDATA/` — mirrored Unicode data and provenance, including `UNIDATA/S10/`.
 - `tools/validator.py` — command-line collision, format, and migration check.
 - `tests/test_migration.py` — regression tests for the Set 1 → Set 2 migration.
+- `tests/test_s10.py` — regression tests for S10 documentation/data consistency.
 - `.github/workflows/registry_check.yml` — push/pull-request matrix check.
 
 The authoritative review process and status definitions are documented in

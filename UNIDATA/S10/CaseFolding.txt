@@ -1,0 +1,26 @@
+# CaseFolding-KSPUA-RNUR.txt
+# Date: 2026-12-21, 00:00:00
+#
+# Reddit Neographical Unicode Registry Character Database
+# Maintained by Registry Architecture / Nexus Tribarixa
+# For documentation, see https://github.com/nexustribarixa-redaamakrane/rnur
+#
+# NOTE: This file is for Set 10 of RNUR.
+# NOTE: KSPUA coordinates are (10, C); C is the original KSPUA code point.
+#
+# Case Folding Properties
+#
+# Format:
+# <code>; <status>; <mapping>; # <name>
+#
+# No case-folding table is published by the cited KSPUA sources. The
+# character property pages document Uppercase, Lowercase, and Titlecase
+# values; those simple case mappings are preserved in UnicodeData.txt and
+# the S10 roadmaps. They are not promoted to case-folding records here.
+# Unification values (⊕ = U+200D) are mappings, not case folds.
+#
+# No data rows: no additional KSPUA case-folding mappings are available
+# from the cited sources.
+# @missing: 0000..10FFFF; <no S10 case-folding mapping>
+#
+# EOF

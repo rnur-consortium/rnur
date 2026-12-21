@@ -1,0 +1,100 @@
+# Sources-KSPUA-RNUR.txt
+# Date: 2026-12-21, 00:00:00
+#
+# Reddit Neographical Unicode Registry Character Database
+# Maintained by Registry Architecture / Nexus Tribarixa
+# For documentation, see https://github.com/nexustribarixa-redaamakrane/rnur
+#
+# NOTE: This file is for Set 10 of RNUR.
+#
+# Source Data Agreements
+#
+# Agreement Format:
+# Agreement Type: <type of agreement>
+# Agreement Name: <name of agreement>
+# File Created: <creation date>
+#
+# Source Format:
+# Title: <title of source>
+# Author: <author(s)>
+# Publication-Date: <publication date>
+# URL: <location>
+#
+# ================================================
+#
+# --- KSPUA assignments page (names, notes, unification) ---
+# Agreement Type: Public
+# Agreement Name: Kreative Software Private Use Area (KSPUA)
+# File Created: 2026-12-21
+# Title: Kreative Software Private Use Area Assignments
+# Author: Kreative Software / Rebecca G. Bettencourt (page attribution)
+# Publication-Date: Not stated; page footer © 1999-2026
+# URL: https://www.kreativekorp.com/miscpages/kspua.shtml
+#
+# --- Kreative Software PUA index (block inventory) ---
+# Agreement Type: Public
+# Agreement Name: Kreative Software Private Use Area
+# File Created: 2026-12-21
+# Title: Kreative Software
+# Author: Kreative Software / Rebecca G. Bettencourt (page attribution)
+# Publication-Date: Not stated; page footer © 1999-2026
+# URL: https://www.kreativekorp.com/charset/pua/KreativeSoftware/
+#
+# --- 🟣 Kreative Software Private Use-F6 (block boundary and assigned/unassigned grid) ---
+# Agreement Type: Public
+# Agreement Name: Kreative Software Private Use Area (KSPUA)
+# File Created: 2026-12-21
+# Title: Kreative Software Private Use-F6
+# Author: Kreative Software / Rebecca G. Bettencourt (page attribution)
+# Publication-Date: Not stated; page footer © 1999-2026
+# URL: https://www.kreativekorp.com/charset/pua/KreativeSoftware/block/F600
+#
+# --- 🟣 Kreative Software Private Use-F7 (block boundary and assigned/unassigned grid) ---
+# Agreement Type: Public
+# Agreement Name: Kreative Software Private Use Area (KSPUA)
+# File Created: 2026-12-21
+# Title: Kreative Software Private Use-F7
+# Author: Kreative Software / Rebecca G. Bettencourt (page attribution)
+# Publication-Date: Not stated; page footer © 1999-2026
+# URL: https://www.kreativekorp.com/charset/pua/KreativeSoftware/block/F700
+#
+# --- 🟣 Kreative Software Private Use-F8 (block boundary and assigned/unassigned grid) ---
+# Agreement Type: Public
+# Agreement Name: Kreative Software Private Use Area (KSPUA)
+# File Created: 2026-12-21
+# Title: Kreative Software Private Use-F8
+# Author: Kreative Software / Rebecca G. Bettencourt (page attribution)
+# Publication-Date: Not stated; page footer © 1999-2026
+# URL: https://www.kreativekorp.com/charset/pua/KreativeSoftware/block/F800
+#
+# --- 🟣 Kreative Software Private Use-FF0 (block boundary and assigned/unassigned grid) ---
+# Agreement Type: Public
+# Agreement Name: Kreative Software Private Use Area (KSPUA)
+# File Created: 2026-12-21
+# Title: Kreative Software Private Use-FF0
+# Author: Kreative Software / Rebecca G. Bettencourt (page attribution)
+# Publication-Date: Not stated; page footer © 1999-2026
+# URL: https://www.kreativekorp.com/charset/pua/KreativeSoftware/block/FF000
+#
+# --- 🟣 Kreative Software Private Use-FF1 (block boundary and assigned/unassigned grid) ---
+# Agreement Type: Public
+# Agreement Name: Kreative Software Private Use Area (KSPUA)
+# File Created: 2026-12-21
+# Title: Kreative Software Private Use-FF1
+# Author: Kreative Software / Rebecca G. Bettencourt (page attribution)
+# Publication-Date: Not stated; page footer © 1999-2026
+# URL: https://www.kreativekorp.com/charset/pua/KreativeSoftware/block/FF100
+#
+# --- Individual KSPUA character property pages ---
+# Agreement Type: Public
+# Agreement Name: Kreative Software Private Use Area (KSPUA)
+# File Created: 2026-12-21
+# Title: KSPUA character property pages
+# Author: Kreative Software / Rebecca G. Bettencourt (page attribution)
+# Publication-Date: Not stated; page footer © 1999-2026
+# URL: https://www.kreativekorp.com/charset/pua/KreativeSoftware/char/<CODE>
+# NOTE: Used for names, general categories, combining classes, bidi
+#       classes, mirrored values, decompositions, and documented case
+#       mappings for the 765 assigned characters in the five in-scope blocks.
+#
+# EOF
