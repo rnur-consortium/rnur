@@ -68,7 +68,7 @@ as unavailable in `NamesList.txt` and the BMP roadmap; no values are invented.
 A block boundary is not the same as a fully assigned repertoire. 🟣
 Kreative Software Private Use-FF0 has 32 unassigned positions; 🟣 Kreative
 Software Private Use-FF1 has 163. They are listed in
-[`S10/spua-a_roadmap.md`](../../S10/spua-a_roadmap.md) and remain part of their
+[`S10/Roadmap/spua-a_roadmap.md`](../../S10/Roadmap/spua-a_roadmap.md) and remain part of their
 enclosing allocation blocks.
 
 ### Historical notes
@@ -78,6 +78,6 @@ history. The `U+FFCxx` destinations are SPUA-B and are not registered in S10.
 
 ## Cross-links
 
-- [S10 master index and full character inventory](../../S10/allocations.md)
-- [S10 BMP roadmap](../../S10/bmp_pua_roadmap.md)
-- [S10 SPUA-A roadmap](../../S10/spua-a_roadmap.md)
+- [S10 master index and full character inventory](../../S10/Roadmap/allocations.md)
+- [S10 BMP roadmap](../../S10/Roadmap/bmp_pua_roadmap.md)
+- [S10 SPUA-A roadmap](../../S10/Roadmap/spua-a_roadmap.md)

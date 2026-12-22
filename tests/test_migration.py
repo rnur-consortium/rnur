@@ -62,9 +62,16 @@ class ArithmeticTests(unittest.TestCase):
         cursor = 0xE820
         for name, old_s, old_e, new_s, new_e in validator.RELOCATED_SCRIPTS:
             self.assertEqual(new_s, cursor, f"{name} destination not contiguous")
-            self.assertEqual(validator.inclusive_size(new_s, new_e),
-                             validator.inclusive_size(old_s, old_e),
-                             f"{name} changed size during relocation")
+            old_size = validator.inclusive_size(old_s, old_e)
+            new_size = validator.inclusive_size(new_s, new_e)
+            if name in ('Loopiform', 'Sulat Hiligaynon'):
+                # Intentional size changes: Loopiform 80 -> 112, Sulat Hiligaynon 80 -> 48.
+                expected = {'Loopiform': 112, 'Sulat Hiligaynon': 48}
+                self.assertEqual(old_size, 80)
+                self.assertEqual(new_size, expected[name])
+            else:
+                self.assertEqual(new_size, old_size,
+                                 f"{name} changed size during relocation")
             cursor = new_e + 1
         self.assertEqual(cursor - 1, 0xEAFF)
 
@@ -802,8 +809,8 @@ class NegativeDetectionTests(unittest.TestCase):
     def test_detects_wrong_relocation_destination(self):
         def mutate(tmp):
             self._replace_in_file(tmp, os.path.join('data', 'set2_sandbox.csv'),
-                                  '2,U+E830,U+E87F,Loopiform',
-                                  '2,U+E830,U+E880,Loopiform')
+                                  '2,U+E830,U+E89F,Loopiform',
+                                  '2,U+E830,U+E8A0,Loopiform')
         self.assertFalse(self._run_quiet(validator.check_migration_invariants, self._mutant(mutate)))
 
     def test_detects_spuce_gap(self):
@@ -842,7 +849,7 @@ class NegativeDetectionTests(unittest.TestCase):
         def mutate(tmp):
             self._replace_in_file(tmp, os.path.join('data', 'set2_sandbox.csv'),
                                   '2,U+E9A0,U+EAFF,Placeholder',
-                                  '2,U+E9A0,U+EAEF,Placeholder')
+                                  '2,U+E9A0,U+EB0F,Placeholder')
         self.assertFalse(self._run_quiet(validator.check_migration_invariants, self._mutant(mutate)))
 
     def test_detects_missing_set1_subdivision_range(self):

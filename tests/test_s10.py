@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-S10_DIR = BASE_DIR / "S10"
+S10_DIR = BASE_DIR / "S10" / "Roadmap"
 UNIDATA_DIR = BASE_DIR / "UNIDATA" / "S10"
 
 BLOCKS = {

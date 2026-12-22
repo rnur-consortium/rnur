@@ -11,7 +11,7 @@ End_Code_Point)`. The CSV records also contain a script/project name, owner,
 status, description, and (for Set 1) flags. These files are registry data,
 not a Unicode font, encoder, shaping engine, or allocation service.
 
-Set 10 (S10) is documented separately in `S10/` and `UNIDATA/S10/`; it has no
+Set 10 (S10) is documented separately in `S10/Roadmap/` and `UNIDATA/S10/`; it has no
 CSV sheet. S10 mirrors Kreative Software Private Use Area (KSPUA) allocations
 as independent `(10, C)` coordinates, preserving the original KSPUA code
 points, names, mappings, and notes without merging them into Set 1, UCSUR, or
@@ -50,7 +50,7 @@ To check a proposed range against one local set (use a range you believe is
 still open, such as the RNUR embassy space):
 
 ```powershell
-py tools/validator.py 1 U+F9060 U+F908F
+py tools/validator.py 1 U+F9080 U+F908F
 py tools/validator.py 2 U+EB00 U+EBFF
 ```
 
@@ -91,7 +91,7 @@ authority.
 
 - `data/` — Set 1 and Set 2 CSV snapshots.
 - `S1/`, `S2/` — set-specific roadmaps and supporting documents.
-- `S10/` — Set 10 KSPUA master index/full character inventory and BMP/SPUA-A
+- `S10/Roadmap/` — Set 10 KSPUA master index/full character inventory and BMP/SPUA-A
   roadmaps.
 - `core/` — registry specifications.
 - `UNIDATA/` — mirrored Unicode data and provenance, including `UNIDATA/S10/`.

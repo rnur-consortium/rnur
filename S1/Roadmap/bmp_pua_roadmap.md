@@ -241,11 +241,11 @@ The eviction and dissolution rules above were applied to the `U+EE00–U+EFFF` i
 | Script | Former Set 1 range | Set 2 range | Size |
 | :--- | :--- | :--- | ---: |
 | Benjamin Franklin's Phonetic Additions | `EE00–EE0F` | `E820–E82F` | 16 |
-| Loopiform | `EE10–EE5F` | `E830–E87F` | 80 |
-| Sulat Hiligaynon | `EE90–EEDF` | `E880–E8CF` | 80 |
+| Loopiform | `EE10–EE5F` | `E830–E89F` | 112 |
+| Sulat Hiligaynon | `EE90–EEDF` | `E8A0–E8CF` | 48 |
 | Western Script | `EEE0–EF2F` | `E8D0–E91F` | 80 |
 | Zurjon | `EF30–EF6F` | `E920–E95F` | 64 |
-| Foldian | `EF70–EFAF` | `E960–E99F` | 64 |
+| Foldian | `EF70–EFAF` | `E960–E9BF` | 64 |
 
 ConstantScript remains unchanged at `U+E000–U+E81F`. The two former Set 1 `???` reservations inside this interval (`U+EE60–U+EE8F` and `U+EFB0–U+EFFF`) were **not** relocated to Set 2: they were dissolved into permanent space, and their addresses in Set 1 are now covered by the Atlantean and Quốc âm tân tự SPUCE allocations respectively. The `???` ranges outside this interval are unaffected by this migration.
 
@@ -265,7 +265,7 @@ The SPUCE allocation update moved the named RNUR allocation `Placeholder` out of
 | :--- | :--- | :--- | ---: |
 | Placeholder | `F5C0–F71F` | `E9A0–EAFF` | 352 |
 
-* The Set 2 destination begins immediately after Foldian (`U+E960–U+E99F`), which is unchanged.
+* The Set 2 destination begins immediately after Foldian (`U+E960–U+E9BF`), which is unchanged.
 * The `???` ranges are provisional because SPUCE has not assigned them to another block yet; they carry no name, no allocation, and no character repertoire.
 * `Miscellaneous Symbols Extended-I` is a SPUCE allocation: SPUCE supplies the definition, and RNUR represents it inside its own Set 1 layer. Like the other SPUCE allocations, it carries no encoded repertoire yet.
 * The SPUCE allocation of `U+F92C0–U+F941F` (Placeholder, Plane 15) is a separate SPUCE allocation and is unaffected by this update.

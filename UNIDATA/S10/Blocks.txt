@@ -30,7 +30,7 @@ F800..F89F; Kreative Software Private Use-F8
 FF000..FF0FF; Kreative Software Private Use-FF0
 FF100..FF1FF; Kreative Software Private Use-FF1
 # Unassigned positions within these block boundaries are documented in
-# S10/spua-a_roadmap.md. They are not separate blocks and are not removed from
+# S10/Roadmap/spua-a_roadmap.md. They are not separate blocks and are not removed from
 # the enclosing allocation block.
 # U+FFC00..U+FFCFF (SPUA-B) is out of S10 scope and is not registered here.
 

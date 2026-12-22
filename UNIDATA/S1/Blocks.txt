@@ -207,8 +207,8 @@ F700..F76F; Pogi
 
 # --- RNUR Embassy Space in SPUCE (Shared Private Use Character Encoding) ---
 F9000..F900F; Benjamin Franklin's Phonetic Additions (RNUR Embassy Space in SPUCE)
-F9010..F905F; Loopiform (RNUR Embassy Space in SPUCE)
-F9090..F90DF; Sulat Hiligaynon (RNUR Embassy Space in SPUCE)
+F9010..F907F; Loopiform (RNUR Embassy Space in SPUCE)
+F9090..F90BF; Sulat Hiligaynon (RNUR Embassy Space in SPUCE)
 F90E0..F912F; Western Script (RNUR Embassy Space in SPUCE)
 F9420..F948F; Pogi (RNUR Embassy Mirror)
 FB130..FB16F; Zurjon (RNUR Embassy Space in SPUCE)
@@ -219,7 +219,8 @@ FB170..FB1AF; Foldian (RNUR Embassy Space in SPUCE)
 # ================================================
 
 # --- Standard Unallocated Layout Tracking Space (OPEN_SLOT) ---
-F9060..F908F; OPEN_SLOT
+F9080..F908F; OPEN_SLOT
+F90C0..F90DF; OPEN_SLOT
 F9130..F91FF; OPEN_SLOT
 F9200..F92BF; OPEN_SLOT
 F9490..F9FFF; OPEN_SLOT

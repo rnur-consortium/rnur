@@ -64,7 +64,7 @@ See `UNIDATA/S10/README.md` for source precedence and data conventions.
 
 - [S10 BMP PUA roadmap](bmp_pua_roadmap.md) — 🟣 F6, 🟣 F7, and 🟣 F8 blocks.
 - [S10 SPUA-A roadmap](spua-a_roadmap.md) — 🟣 FF0 and 🟣 FF1 blocks.
-- [`UNIDATA/S10/README.md`](../UNIDATA/S10/README.md) — supportable Unicode data files.
+- [`UNIDATA/S10/README.md`](../../UNIDATA/S10/README.md) — supportable Unicode data files.
 
 ## Allocation-by-allocation page references
 

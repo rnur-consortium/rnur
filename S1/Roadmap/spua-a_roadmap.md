@@ -667,9 +667,10 @@ Plane 15 is provisionally zoned by SPUCE into the thirteen sectors below. Two of
     <tr>
       <td align="center"><b>F90xx</b></td>
       <td colspan="1" align="center">🟧 Benjamin Franklin's Phonetic Additions (F9000–F900F)</td>
-      <td colspan="5" align="center">🟧 Loopiform (F9010–F905F)</td>
-      <td colspan="3" align="center">(F9060–F908F)</td>
-      <td colspan="5" align="center">🟧 Sulat Hiligaynon (F9090–F90DF)</td>
+      <td colspan="7" align="center">🟧 Loopiform (F9010–F907F)</td>
+      <td colspan="1" align="center">(F9080–F908F)</td>
+      <td colspan="3" align="center">🟧 Sulat Hiligaynon (F9090–F90BF)</td>
+      <td colspan="2" align="center">(F90C0–F90DF)</td>
       <td colspan="2" align="center">🟧 Western Script (F90E0–F90FF)</td>
     </tr>
     <tr>

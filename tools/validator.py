@@ -88,8 +88,8 @@ SPUCE_REGISTRY_ALLOCATIONS = [
 # ranges (old_start, old_end) and required Set 2 destinations.
 RELOCATED_SCRIPTS = [
     ("Benjamin Franklin's Phonetic Additions", 0xEE00, 0xEE0F, 0xE820, 0xE82F),
-    ("Loopiform",                              0xEE10, 0xEE5F, 0xE830, 0xE87F),
-    ("Sulat Hiligaynon",                       0xEE90, 0xEEDF, 0xE880, 0xE8CF),
+    ("Loopiform",                              0xEE10, 0xEE5F, 0xE830, 0xE89F),
+    ("Sulat Hiligaynon",                       0xEE90, 0xEEDF, 0xE8A0, 0xE8CF),
     ("Western Script",                         0xEEE0, 0xEF2F, 0xE8D0, 0xE91F),
     ("Zurjon",                                 0xEF30, 0xEF6F, 0xE920, 0xE95F),
     ("Foldian",                                0xEF70, 0xEFAF, 0xE960, 0xE99F),
@@ -101,8 +101,8 @@ RELOCATION_DESTINATION = (0xE820, 0xEAFF)
 # (script, Set 2 start, Set 2 end, embassy start, embassy end).
 EMBASSY_MIRRORS = [
     ("Benjamin Franklin's Phonetic Additions", 0xE820, 0xE82F, 0xF9000, 0xF900F),
-    ("Loopiform", 0xE830, 0xE87F, 0xF9010, 0xF905F),
-    ("Sulat Hiligaynon", 0xE880, 0xE8CF, 0xF9090, 0xF90DF),
+    ("Loopiform", 0xE830, 0xE89F, 0xF9010, 0xF907F),
+    ("Sulat Hiligaynon", 0xE8A0, 0xE8CF, 0xF9090, 0xF90BF),
     ("Western Script", 0xE8D0, 0xE91F, 0xF90E0, 0xF912F),
     ("Placeholder", 0xE9A0, 0xEAFF, 0xF92C0, 0xF941F),
     ("Zurjon", 0xE920, 0xE95F, 0xFB130, 0xFB16F),
@@ -394,8 +394,16 @@ def check_migration_invariants(base_dir):
                  f"expected U+{new_s:04X}-U+{new_e:04X}")
             continue
         old_size = inclusive_size(old_s, old_e)
-        if inclusive_size(new_s, new_e) != old_size:
-            fail(f"Set 2 '{name}' inclusive size {inclusive_size(new_s, new_e)} != original {old_size}")
+        new_size = inclusive_size(new_s, new_e)
+        # Intentional size changes on relocation: Loopiform expanded 80 -> 112
+        # and Sulat Hiligaynon shrunk 80 -> 48; other scripts preserve size.
+        expected_sizes = {'Loopiform': (80, 112), 'Sulat Hiligaynon': (80, 48)}
+        if name in expected_sizes:
+            exp_old, exp_new = expected_sizes[name]
+            if old_size != exp_old or new_size != exp_new:
+                fail(f"Set 2 '{name}' expected {exp_new} (from {exp_old}), got {new_size} (from {old_size})")
+        elif new_size != old_size:
+            fail(f"Set 2 '{name}' inclusive size {new_size} != original {old_size}")
     relocated_rows = sorted(
         (r for r in s2 if r['_name'] in displaced),
         key=lambda r: r['_start'])

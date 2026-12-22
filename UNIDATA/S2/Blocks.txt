@@ -23,8 +23,8 @@ E000..E81F; Constantscript
 # the incoming SPUCE-supplied allocation map, relocated contiguously after
 # ConstantScript. (SPUCE supplies the definitions; RNUR owns the sets.)
 E820..E82F; Benjamin Franklin's Phonetic Additions
-E830..E87F; Loopiform
-E880..E8CF; Sulat Hiligaynon
+E830..E89F; Loopiform
+E8A0..E8CF; Sulat Hiligaynon
 E8D0..E91F; Western Script
 E920..E95F; Zurjon
 E960..E99F; Foldian
