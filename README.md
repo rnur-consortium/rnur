@@ -35,7 +35,7 @@ represented in RNUR Set 1 covering
 `U+EE00–U+EFFF` exactly, the six RNUR relocations into Set 2 starting at
 `U+E820`, the unchanged ConstantScript block at `U+E000–U+E81F`, the removal of
 the former `???` provisional reservations, the relocation of the `Placeholder`
-allocation from Set 1 `U+F5C0–U+F71F` to Set 2 `U+E9A0–U+EAFF` and the
+allocation from Set 1 `U+F5C0–U+F71F` to Set 2 `U+E97B–U+EADA` and the
 three-range subdivision of the vacated Set 1 interval, the complete red-square
 SPUCE block map, all seven ordered relocations including `Placeholder`, the
 Set 2-to-embassy mirror table, Pogi's provisional allocation at
@@ -51,7 +51,7 @@ still open, such as the RNUR embassy space):
 
 ```powershell
 py tools/validator.py 1 U+F9080 U+F908F
-py tools/validator.py 2 U+EB00 U+EBFF
+py tools/validator.py 2 U+EADB U+EBFF
 ```
 
 The command accepts set 1 or 2, start, and end; it reports overlap but does

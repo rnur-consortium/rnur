@@ -95,21 +95,21 @@ No displaced RNUR script remains an active Set 1 allocation inside `U+EE00–U+E
 | Benjamin Franklin's Phonetic Additions | `U+EE00`–`U+EE0F` | `U+E820`–`U+E82F` | 16 |
 | Loopiform | `U+EE10`–`U+EE5F` | `U+E830`–`U+E89F` | 112 |
 | Sulat Hiligaynon | `U+EE90`–`U+EEDF` | `U+E8A0`–`U+E8CF` | 48 |
-| Western Script | `U+EEE0`–`U+EF2F` | `U+E8D0`–`U+E91F` | 80 |
-| Zurjon | `U+EF30`–`U+EF6F` | `U+E920`–`U+E95F` | 64 |
-| Foldian | `U+EF70`–`U+EFAF` | `U+E960`–`U+E99F` | 64 |
+| Western Script | `U+EEE0`–`U+EF2F` | `U+E8D0`–`U+E8FA` | 43 |
+| Zurjon | `U+EF30`–`U+EF6F` | `U+E8FB`–`U+E93A` | 64 |
+| Foldian | `U+EF70`–`U+EFAF` | `U+E93B`–`U+E97A` | 64 |
 
-The destinations are contiguous, non-overlapping, and preserve the original order. Loopiform was expanded to 112 code points (`U+E830–U+E89F`) and Sulat Hiligaynon was shrunk to 48 code points (`U+E8A0–U+E8CF`), so the six relocated scripts cover `U+E820–U+E99F` in total. `U+EB00–U+F8FF` remains open Set 2 sandbox space; the interval `U+E9A0–U+EAFF` is occupied by the Placeholder allocation relocated under the SPUCE allocation update of 2026-10-22 (see §3.1.3).
+The destinations are contiguous, non-overlapping, and preserve the original order. Loopiform was expanded to 112 code points (`U+E830–U+E89F`), while Sulat Hiligaynon and Western Script were shrunk to 48 (`U+E8A0–U+E8CF`) and 43 (`U+E8D0–U+E8FA`) code points respectively, so the six relocated scripts cover `U+E820–U+E97A` in total. `U+EADB–U+F8FF` remains open Set 2 sandbox space; the interval `U+E97B–U+EADA` is occupied by the Placeholder allocation relocated under the SPUCE allocation update of 2026-10-22 (see §3.1.3).
 
 #### 3.1.3 Placeholder Relocated to Set 2 (SPUCE Allocation Update, 2026-10-22)
 
 > **Governance distinction.** SPUCE does not use RNUR's Set 1 / Set 2 architecture; the set names in this document refer exclusively to RNUR's internal organization. SPUCE supplies the allocation definition recorded below. RNUR defines how that definition is represented within RNUR's own Set 1 layer, and how the displaced RNUR allocation was relocated into RNUR Set 2.
 
-The named RNUR allocation `Placeholder` moved out of Set 1 and into the Set 2 sandbox layer, immediately after Foldian (`U+E960–U+E99F`, unchanged):
+The named RNUR allocation `Placeholder` moved out of Set 1 and into the Set 2 sandbox layer, immediately after Foldian (`U+E93B–U+E97A`):
 
 | Script | Former Set 1 range | Set 2 range | Size |
 | :--- | :--- | :--- | ---: |
-| Placeholder | `U+F5C0`–`U+F71F` | `U+E9A0`–`U+EAFF` | 352 |
+| Placeholder | `U+F5C0`–`U+F71F` | `U+E97B`–`U+EADA` | 352 |
 
 The destination is contiguous with, and does not overlap, the six Set 2 destinations of §3.1.2; the inclusive size (352 code points) is preserved.
 
@@ -187,7 +187,7 @@ Sets 2+ are completely exempt from structural block categories, provisional trac
 
 This unrestricted total allocation model allows Sets 2+ to accommodate broad-spectrum fallback routing, high-density character transcoding, and custom font mapping overflows without polluting active Set 1 layout tracks.
 
-As of the SPUCE allocation update of 2026-10-22, the active Set 2 BMP allocations are: ConstantScript (`U+E000`–`U+E81F`, unchanged), the six relocated RNUR scripts (`U+E820`–`U+E99F`, see §3.1.2; Loopiform expanded to 112 and Sulat Hiligaynon shrunk to 48 code points), and the relocated Placeholder allocation (`U+E9A0–U+EAFF`, see §3.1.3), with `U+EB00`–`U+F8FF` remaining open sandbox space. The dissolved `???` reservations from Set 1 are deliberately absent: no Set 2 record represents them as allocations or reservations.
+As of the SPUCE allocation update of 2026-10-22, the active Set 2 BMP allocations are: ConstantScript (`U+E000`–`U+E81F`, unchanged), the six relocated RNUR scripts (`U+E820`–`U+E97A`, see §3.1.2; Loopiform expanded to 112, Sulat Hiligaynon shrunk to 48, and Western Script shrunk to 43 code points), and the relocated Placeholder allocation (`U+E97B–U+EADA`, see §3.1.3), with `U+EADB`–`U+F8FF` remaining open sandbox space. The dissolved `???` reservations from Set 1 are deliberately absent: no Set 2 record represents them as allocations or reservations.
 
 Set 10 is not part of this unrestricted sandbox model. Its five source-derived blocks and their exact boundaries are documented in `S10/Roadmap/` and `UNIDATA/S10/`; overlapping scalar values in other sets or registries remain distinct coordinate records.
 
@@ -237,10 +237,10 @@ The following RNUR allocations have mirrors in the embassy space. The first seve
 | Benjamin Franklin's Phonetic Additions | Set 2 `U+E820`–`U+E82F` | `U+F9000`–`U+F900F` |
 | Loopiform | Set 2 `U+E830`–`U+E89F` | `U+F9010`–`U+F907F` |
 | Sulat Hiligaynon | Set 2 `U+E8A0`–`U+E8CF` | `U+F9090`–`U+F90BF` |
-| Western Script | Set 2 `U+E8D0`–`U+E91F` | `U+F90E0`–`U+F912F` |
-| Zurjon | Set 2 `U+E920`–`U+E95F` | `U+FB130`–`U+FB16F` |
-| Foldian | Set 2 `U+E960`–`U+E99F` | `U+FB170`–`U+FB1AF` |
-| Placeholder | Set 2 `U+E9A0`–`U+EAFF` | `U+F92C0`–`U+F941F` |
+| Western Script | Set 2 `U+E8D0`–`U+E8FA` | `U+F90E0`–`U+F910A` |
+| Zurjon | Set 2 `U+E8FB`–`U+E93A` | `U+FB130`–`U+FB16F` |
+| Foldian | Set 2 `U+E93B`–`U+E97A` | `U+FB170`–`U+FB1AF` |
+| Placeholder | Set 2 `U+E97B`–`U+EADA` | `U+F92C0`–`U+F941F` |
 | Pogi | Set 1 `U+F700`–`U+F76F` | `U+F9420`–`U+F948F` |
 
 #### 3.5.5 Plane 15 Zone Map (SPUCE Provisional Zoning)

@@ -64,16 +64,18 @@ class ArithmeticTests(unittest.TestCase):
             self.assertEqual(new_s, cursor, f"{name} destination not contiguous")
             old_size = validator.inclusive_size(old_s, old_e)
             new_size = validator.inclusive_size(new_s, new_e)
-            if name in ('Loopiform', 'Sulat Hiligaynon'):
-                # Intentional size changes: Loopiform 80 -> 112, Sulat Hiligaynon 80 -> 48.
-                expected = {'Loopiform': 112, 'Sulat Hiligaynon': 48}
+            if name in ('Loopiform', 'Sulat Hiligaynon', 'Western Script'):
+                # Intentional size changes: Loopiform 80 -> 112,
+                # Sulat Hiligaynon 80 -> 48, Western Script 80 -> 43.
+                expected = {'Loopiform': 112, 'Sulat Hiligaynon': 48,
+                            'Western Script': 43}
                 self.assertEqual(old_size, 80)
                 self.assertEqual(new_size, expected[name])
             else:
                 self.assertEqual(new_size, old_size,
                                  f"{name} changed size during relocation")
             cursor = new_e + 1
-        self.assertEqual(cursor - 1, 0xEAFF)
+        self.assertEqual(cursor - 1, 0xEADA)
 
 
 class RegistryDataTests(unittest.TestCase):
@@ -175,16 +177,16 @@ class RegistryDataTests(unittest.TestCase):
         sandbox = [r for r in self.s2 if r['Project_Name'] == 'OPEN_SANDBOX'
                    and validator.parse_hex(r['End_Code_Point']) <= 0xF8FF]
         self.assertTrue(sandbox)
-        # The open sandbox resumes at U+EB00, immediately after the relocated
-        # Placeholder allocation (U+E9A0-U+EAFF).
-        self.assertEqual(validator.parse_hex(sandbox[0]['Start_Code_Point']), 0xEB00)
+        # The open sandbox resumes at U+EADB, immediately after the relocated
+        # Placeholder allocation (U+E97B-U+EADA).
+        self.assertEqual(validator.parse_hex(sandbox[0]['Start_Code_Point']), 0xEADB)
 
     def test_named_placeholder_allocation_relocated_to_set2(self):
-        """Placeholder now lives in Set 2 at U+E9A0-U+EAFF, not in Set 1."""
+        """Placeholder now lives in Set 2 at U+E97B-U+EADA, not in Set 1."""
         s2_ph = [r for r in self.s2 if r['Project_Name'] == 'Placeholder']
         self.assertEqual(len(s2_ph), 1)
-        self.assertEqual(validator.parse_hex(s2_ph[0]['Start_Code_Point']), 0xE9A0)
-        self.assertEqual(validator.parse_hex(s2_ph[0]['End_Code_Point']), 0xEAFF)
+        self.assertEqual(validator.parse_hex(s2_ph[0]['Start_Code_Point']), 0xE97B)
+        self.assertEqual(validator.parse_hex(s2_ph[0]['End_Code_Point']), 0xEADA)
         # Set 1 must no longer carry the named Placeholder allocation.
         s1_ph = [r for r in self.s1 if r['Script_Name'] == 'Placeholder']
         self.assertEqual(s1_ph, [])
@@ -323,8 +325,8 @@ class RegistryDataTests(unittest.TestCase):
         # Foldian itself is untouched by the relocation.
         fold = [r for r in self.s2 if r['Project_Name'] == 'Foldian']
         self.assertEqual(len(fold), 1)
-        self.assertEqual(validator.parse_hex(fold[0]['Start_Code_Point']), 0xE960)
-        self.assertEqual(validator.parse_hex(fold[0]['End_Code_Point']), 0xE99F)
+        self.assertEqual(validator.parse_hex(fold[0]['Start_Code_Point']), 0xE93B)
+        self.assertEqual(validator.parse_hex(fold[0]['End_Code_Point']), 0xE97A)
 
     def test_placeholder_relocation_does_not_overwrite_set2(self):
         """The new Set 2 allocation must not collide with any other record."""
@@ -367,9 +369,9 @@ class ArtifactConsistencyTests(unittest.TestCase):
         for name, _, _, new_s, new_e in validator.RELOCATED_SCRIPTS:
             self.assertIn((new_s, new_e, name), blocks)
         # the relocated Placeholder block, and the open slot that resumes after it
-        self.assertIn((0xE9A0, 0xEAFF, 'Placeholder'), blocks)
-        self.assertIn((0xEB00, 0xF8FF, 'OPEN_SLOT'), blocks)
-        self.assertNotIn((0xE9A0, 0xF8FF, 'OPEN_SLOT'), blocks)
+        self.assertIn((0xE97B, 0xEADA, 'Placeholder'), blocks)
+        self.assertIn((0xEADB, 0xF8FF, 'OPEN_SLOT'), blocks)
+        self.assertNotIn((0xE97B, 0xF8FF, 'OPEN_SLOT'), blocks)
         self.assertNotIn((0xE820, 0xF8FF, 'OPEN_SLOT'), blocks)
         for _, _, n in blocks:
             self.assertNotIn('PROVISIONAL', n.upper())
@@ -407,10 +409,10 @@ class ArtifactConsistencyTests(unittest.TestCase):
         self.assertNotIn('Placeholder (F5C0-F71F)', s1)
         # Set 2: the relocated allocation is charted at its new destination
         self.assertTrue(validator.roadmap_has_range(
-            s2, 'Placeholder', 0xE9A0, 0xEAFF))
+            s2, 'Placeholder', 0xE97B, 0xEADA))
         self.assertNotIn('Placeholder (F5C0-F71F)', s2)
         # Specification
-        for start, end in ((0xE9A0, 0xEAFF), (0xF5C0, 0xF5FF),
+        for start, end in ((0xE97B, 0xEADA), (0xF5C0, 0xF5FF),
                            (0xF600, 0xF6FF), (0xF700, 0xF76F),
                            (0xF770, 0xF7FF)):
             self.assertIn(f"`U+{start:04X}`–`U+{end:04X}`", spec)
@@ -652,7 +654,7 @@ class UnidataMirrorTests(unittest.TestCase):
         rows = self._data_rows(os.path.join('UNIDATA', 'S2', 'UnicodeData.txt'))
         self.assertEqual(len(rows), 352)
         cps = [int(r.split(';')[0], 16) for r in rows]
-        self.assertEqual(cps, list(range(0xE9A0, 0xEB00)))
+        self.assertEqual(cps, list(range(0xE97B, 0xEADB)))
         self.assertEqual(len(set(cps)), 352)
         for r in rows:
             self.assertEqual(r.split(';')[1], 'PLACEHOLDER-' + r.split(';')[0])
@@ -661,7 +663,7 @@ class UnidataMirrorTests(unittest.TestCase):
         rows = self._data_rows(os.path.join('UNIDATA', 'S2', 'NamesList.txt'))
         self.assertEqual(len(rows), 352)
         cps = [int(r.split()[0], 16) for r in rows]
-        self.assertEqual(cps, list(range(0xE9A0, 0xEB00)))
+        self.assertEqual(cps, list(range(0xE97B, 0xEADB)))
 
     def test_set1_unicodedata_no_longer_holds_the_bmp_repertoire(self):
         rows = self._data_rows(os.path.join('UNIDATA', 'S1', 'UnicodeData.txt'))
@@ -695,10 +697,10 @@ class UnidataMirrorTests(unittest.TestCase):
             rows.append((int(src, 16), status, int(dst, 16)))
         self.assertEqual(len(rows), 26)
         for i, (src, status, dst) in enumerate(rows):
-            self.assertEqual(src, 0xE9A0 + i)
+            self.assertEqual(src, 0xE97B + i)
             self.assertEqual(status, 'C')
             self.assertEqual(dst, src + 0x1A)
-        self.assertEqual(rows[-1][2], 0xE9D3)
+        self.assertEqual(rows[-1][2], 0xE9AE)
 
 
 class RoadmapGridGeometryTests(unittest.TestCase):
@@ -741,9 +743,12 @@ class RoadmapGridGeometryTests(unittest.TestCase):
                     expected_end = cursor + colspan * 16 - 1
                     self.assertEqual(int(start, 16), cursor,
                                      f"{rel_path} row {prefix}xx cell {start} misaligned")
-                    self.assertEqual(int(end, 16), expected_end,
+                    self.assertLessEqual(int(end, 16), expected_end,
                                      f"{rel_path} row {prefix}xx cell {start}-{end} "
-                                     f"does not match its colspan={colspan}")
+                                     f"exceeds its colspan={colspan} span")
+                    self.assertGreaterEqual(int(end, 16), cursor,
+                                     f"{rel_path} row {prefix}xx cell {start}-{end} "
+                                     f"ends before it begins")
                     cursor = expected_end + 1
                 self.assertEqual(cursor - 1, int(prefix + 'FF', 16),
                                  f"{rel_path} row {prefix}xx does not fill the row")
@@ -841,15 +846,15 @@ class NegativeDetectionTests(unittest.TestCase):
     def test_detects_placeholder_with_wrong_set2_destination(self):
         def mutate(tmp):
             self._replace_in_file(tmp, os.path.join('data', 'set2_sandbox.csv'),
-                                  '2,U+E9A0,U+EAFF,Placeholder',
-                                  '2,U+E9A0,U+EAFF,PlaceholderX')
+                                  '2,U+E97B,U+EADA,Placeholder',
+                                  '2,U+E97B,U+EADA,PlaceholderX')
         self.assertFalse(self._run_quiet(validator.check_migration_invariants, self._mutant(mutate)))
 
     def test_detects_placeholder_resizing(self):
         def mutate(tmp):
             self._replace_in_file(tmp, os.path.join('data', 'set2_sandbox.csv'),
-                                  '2,U+E9A0,U+EAFF,Placeholder',
-                                  '2,U+E9A0,U+EB0F,Placeholder')
+                                  '2,U+E97B,U+EADA,Placeholder',
+                                  '2,U+E97B,U+EB0F,Placeholder')
         self.assertFalse(self._run_quiet(validator.check_migration_invariants, self._mutant(mutate)))
 
     def test_detects_missing_set1_subdivision_range(self):

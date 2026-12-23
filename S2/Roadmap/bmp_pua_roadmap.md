@@ -67,18 +67,18 @@ This matrix maps out allocations visually across the 16-column boundaries of the
       <td colspan="1" align="center">🟧 Benjamin Franklin's Phonetic Additions (E820-E82F)</td>
       <td colspan="7" align="center">🟧 Loopiform (E830-E89F)</td>
       <td colspan="3" align="center">🟧 Sulat Hiligaynon (E8A0-E8CF)</td>
-      <td colspan="3" align="center">🟧 Western Script (E8D0-E8FF)</td>
+      <td colspan="3" align="center">🟧 Western Script (E8D0-E8FA)</td>
     </tr>
     <tr>
       <td align="center"><b>E9xx</b></td>
-      <td colspan="2" align="center">🟧 Western Script (E900-E91F)</td>
-      <td colspan="4" align="center">🟧 Zurjon (E920-E95F)</td>
-      <td colspan="4" align="center">🟧 Foldian (E960-E99F)</td>
-      <td colspan="6" align="center">🟧 Placeholder (E9A0-E9FF)</td>
+      <td colspan="4" align="center">🟧 Zurjon (E900-E93A)</td>
+      <td colspan="4" align="center">🟧 Foldian (E940-E97A)</td>
+      <td colspan="8" align="center">🟧 Placeholder (E980-E9FF)</td>
     </tr>
     <tr>
       <td align="center"><b>EAxx</b></td>
-      <td colspan="16" align="center">🟧 Placeholder (EA00-EAFF)</td>
+      <td colspan="14" align="center">🟧 Placeholder (EA00-EADA)</td>
+      <td colspan="2" align="center">(EAE0-EAFF)</td>
     </tr>
     <tr>
       <td align="center"><b>EBxx</b></td>
@@ -145,17 +145,33 @@ This matrix maps out allocations visually across the 16-column boundaries of the
 
 The six named RNUR scripts below were evicted from their former Set 1 ranges in `U+EE00–U+EFFF` (now fully allocated to the nine SPUCE scripts) and relocated to contiguous Set 2 ranges beginning immediately after ConstantScript. Inclusive sizes are preserved from their Set 1 allocations, and the original order is retained:
 
+Grid cells align to 16-code-point columns; when an allocation boundary falls inside a
+column, the cell label gives its exact ending code point and the exact boundaries are
+listed in the "Exact Set 2 BMP allocation boundaries" section below.
+
 | Script | Former Set 1 range | Set 2 range | Size |
 | :--- | :--- | :--- | ---: |
 | Benjamin Franklin's Phonetic Additions | `EE00–EE0F` | `E820–E82F` | 16 |
 | Loopiform | `EE10–EE5F` | `E830–E89F` | 112 |
 | Sulat Hiligaynon | `EE90–EEDF` | `E8A0–E8CF` | 48 |
-| Western Script | `EEE0–EF2F` | `E8D0–E91F` | 80 |
-| Zurjon | `EF30–EF6F` | `E920–E95F` | 64 |
-| Foldian | `EF70–EFAF` | `E960–E99F` | 64 |
+| Western Script | `EEE0–EF2F` | `E8D0–E8FA` | 43 |
+| Zurjon | `EF30–EF6F` | `E8FB–E93A` | 64 |
+| Foldian | `EF70–EFAF` | `E93B–E97A` | 64 |
+
+### Exact Set 2 BMP allocation boundaries
+
+* Constantscript (E000-E81F)
+* Benjamin Franklin's Phonetic Additions (E820-E82F)
+* Loopiform (E830-E89F)
+* Sulat Hiligaynon (E8A0-E8CF)
+* Western Script (E8D0-E8FA)
+* Zurjon (E8FB-E93A)
+* Foldian (E93B-E97A)
+* Placeholder (E97B-EADA)
+* OPEN_SANDBOX (EADB-F8FF)
 
 * **ConstantScript is unchanged** at `U+E000–U+E81F`.
-* The six destination ranges are contiguous and non-overlapping, but the sizes changed: Loopiform was expanded to 112 code points (`U+E830–U+E89F`) and Sulat Hiligaynon was shrunk to 48 code points (`U+E8A0–U+E8CF`), so the six relocated scripts cover `U+E820–U+E99F` in total. `U+EB00–U+F8FF` remains open sandbox space (`OPEN_SANDBOX` in `data/set2_sandbox.csv`, `OPEN_SLOT` in `UNIDATA/S2/Blocks.txt`).
+* The six destination ranges are contiguous and non-overlapping, but the sizes changed: Loopiform was expanded to 112 code points (`U+E830–U+E89F`), while Sulat Hiligaynon and Western Script were shrunk to 48 (`U+E8A0–U+E8CF`) and 43 (`U+E8D0–U+E8FA`) code points respectively, so the six relocated scripts cover `U+E820–U+E97A` in total. `U+EADB–U+F8FF` remains open sandbox space (`OPEN_SANDBOX` in `data/set2_sandbox.csv`, `OPEN_SLOT` in `UNIDATA/S2/Blocks.txt`).
 * The former Set 1 `???` provisional reservations at `U+EE60–U+EE8F` and `U+EFB0–U+EFFF` were **dissolved into permanent space** during this migration. They were not migrated into Set 2 and are not recreated here as open slots, placeholders, or provisional reservations; in Set 1 those addresses are now part of the Atlantean and Quốc âm tân tự SPUCE allocations.
 
 ## SPUCE Allocation Update Notes — 2026-10-22
@@ -164,8 +180,8 @@ The named RNUR allocation `Placeholder` was relocated from Set 1 to Set 2 under 
 
 | Script | Former Set 1 range | Set 2 range | Size |
 | :--- | :--- | :--- | ---: |
-| Placeholder | `F5C0–F71F` | `E9A0–EAFF` | 352 |
+| Placeholder | `F5C0–F71F` | `E97B–EADA` | 352 |
 
-* The destination is contiguous with, and does not overlap, the six migration destinations above: the Set 2 BMP allocations now cover `U+E000–U+E81F` (ConstantScript), `U+E820–U+E99F` (the six relocated scripts, with Loopiform expanded to 112 and Sulat Hiligaynon shrunk to 48 code points) and `U+E9A0–U+EAFF` (Placeholder).
+* The destination is contiguous with, and does not overlap, the six migration destinations above: the Set 2 BMP allocations now cover `U+E000–U+E81F` (ConstantScript), `U+E820–U+E97A` (the six relocated scripts, with Loopiform expanded to 112 and Sulat Hiligaynon and Western Script shrunk to 48 and 43 code points respectively) and `U+E97B–U+EADA` (Placeholder).
 * At the time of relocation, the vacated Set 1 range `U+F5C0–U+F71F` was subdivided into `U+F5C0–U+F5FF` (`???` provisional territory), `U+F600–U+F6FF` (SPUCE allocation: Miscellaneous Symbols Extended-I) and `U+F700–U+F71F` (`???` provisional territory). Pogi was subsequently allocated at `U+F700–U+F76F` in Set 1, while `U+F770–U+F7FF` remains provisional open space; the corresponding Set 2 code points remain open sandbox space.
-* The open sandbox space therefore starts at `U+EB00` and continues to `U+F8FF`.
+* The open sandbox space therefore starts at `U+EADB` and continues to `U+F8FF`.

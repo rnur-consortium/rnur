@@ -25,13 +25,13 @@ E000..E81F; Constantscript
 E820..E82F; Benjamin Franklin's Phonetic Additions
 E830..E89F; Loopiform
 E8A0..E8CF; Sulat Hiligaynon
-E8D0..E91F; Western Script
-E920..E95F; Zurjon
-E960..E99F; Foldian
+E8D0..E8FA; Western Script
+E8FB..E93A; Zurjon
+E93B..E97A; Foldian
 # SPUCE allocation update of 2026-10-22: the Placeholder allocation moved from
 # Set 1 (U+F5C0..U+F71F) to Set 2, immediately after Foldian. (SPUCE supplies
 # the definitions; RNUR owns the sets.)
-E9A0..EAFF; Placeholder
+E97B..EADA; Placeholder
 
 # ================================================
 # ARCHITECTURAL OPEN Real Estate / Tracking
@@ -42,10 +42,10 @@ E9A0..EAFF; Placeholder
 # dissolved into permanent space during the Set 1 to Set 2 migration. They are
 # deliberately NOT carried over into Set 2 as slots or reservations; the code
 # points below simply remain unallocated sandbox space.
-# NOTE: U+E9A0..U+EAFF is the Placeholder allocation relocated from Set 1
+# NOTE: U+E97B..U+EADA is the Placeholder allocation relocated from Set 1
 # under the SPUCE allocation update of 2026-10-22; the open sandbox space
 # therefore starts immediately after it.
-EB00..F8FF; OPEN_SLOT
+EADB..F8FF; OPEN_SLOT
 F0000..10FFFF; OPEN_SLOT
 
 # EOF

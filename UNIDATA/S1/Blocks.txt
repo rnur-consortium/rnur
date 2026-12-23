@@ -194,11 +194,11 @@ FEF90..FEFFF; Layout Sandbox Space (erictom333 Reserved)
 F700..F76F; Pogi
 # NOTE: The former Set 1 allocations in U+EE00..U+EFFF (Benjamin Franklin's
 # Phonetic Additions, Loopiform, Sulat Hiligaynon, Western Script, Zurjon,
-# Foldian) were relocated to Set 2 (U+E820..U+E99F) during the Set 1 to Set 2
+# Foldian) were relocated to Set 2 (U+E820..U+E97A) during the Set 1 to Set 2
 # migration; that interval is now fully allocated to SPUCE-supplied scripts
 # represented in RNUR Set 1 (see above).
 # NOTE: The former Set 1 allocation U+F5C0..U+F71F (Placeholder) was relocated
-# to Set 2 (U+E9A0..U+EAFF) under the SPUCE allocation update of 2026-10-22.
+# to Set 2 (U+E97B..U+EADA) under the SPUCE allocation update of 2026-10-22.
 # The vacated Set 1 range was split into provisional RNUR open slots and the
 # SPUCE allocation U+F600..U+F6FF (Miscellaneous Symbols Extended-I). Pogi
 # was subsequently allocated U+F700..U+F76F within the former ??? territory;
@@ -209,7 +209,7 @@ F700..F76F; Pogi
 F9000..F900F; Benjamin Franklin's Phonetic Additions (RNUR Embassy Space in SPUCE)
 F9010..F907F; Loopiform (RNUR Embassy Space in SPUCE)
 F9090..F90BF; Sulat Hiligaynon (RNUR Embassy Space in SPUCE)
-F90E0..F912F; Western Script (RNUR Embassy Space in SPUCE)
+F90E0..F910A; Western Script (RNUR Embassy Space in SPUCE)
 F9420..F948F; Pogi (RNUR Embassy Mirror)
 FB130..FB16F; Zurjon (RNUR Embassy Space in SPUCE)
 FB170..FB1AF; Foldian (RNUR Embassy Space in SPUCE)
@@ -221,7 +221,7 @@ FB170..FB1AF; Foldian (RNUR Embassy Space in SPUCE)
 # --- Standard Unallocated Layout Tracking Space (OPEN_SLOT) ---
 F9080..F908F; OPEN_SLOT
 F90C0..F90DF; OPEN_SLOT
-F9130..F91FF; OPEN_SLOT
+F910B..F91FF; OPEN_SLOT
 F9200..F92BF; OPEN_SLOT
 F9490..F9FFF; OPEN_SLOT
 FB000..FB12F; OPEN_SLOT
@@ -233,7 +233,7 @@ FB1B0..FBFFF; OPEN_SLOT
 # space (no Set 2 destination); their addresses are now part of the SPUCE
 # Atlantean and Quốc âm tân tự allocations above.
 # NOTE: U+F5C0..U+F5FF was vacated by the relocation of the Placeholder
-# allocation to Set 2 (U+E9A0..U+EAFF) and remains provisional RNUR ??? space.
+# allocation to Set 2 (U+E97B..U+EADA) and remains provisional RNUR ??? space.
 # Pogi occupies U+F700..U+F76F of the former ??? territory as a provisional
 # RNUR allocation; its Plane 15 embassy mirror is U+F9420..U+F948F.
 # U+F770..U+F7FF remains provisional RNUR ??? space.

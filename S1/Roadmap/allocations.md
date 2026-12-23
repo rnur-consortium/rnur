@@ -24,8 +24,8 @@ This file is the block/range-level master index. It is derived from `data/set1_m
 | `U+F9080` | `U+F908F` | OPEN_SLOT | NONE | Permanent Allocation / Open for Submission | NONE |
 | `U+F9090` | `U+F90BF` | Sulat Hiligaynon (RNUR Embassy Space in SPUCE) | RNUR | Permanent Allocation / RNUR Embassy Mirror | NONE |
 | `U+F90C0` | `U+F90DF` | OPEN_SLOT | NONE | Permanent Allocation / Open for Submission | NONE |
-| `U+F90E0` | `U+F912F` | Western Script (RNUR Embassy Space in SPUCE) | RNUR | Permanent Allocation / RNUR Embassy Mirror | NONE |
-| `U+F9130` | `U+F91FF` | OPEN_SLOT | NONE | Permanent Allocation / Open for Submission | NONE |
+| `U+F90E0` | `U+F910A` | Western Script (RNUR Embassy Space in SPUCE) | RNUR | Permanent Allocation / RNUR Embassy Mirror | NONE |
+| `U+F910B` | `U+F91FF` | OPEN_SLOT | NONE | Permanent Allocation / Open for Submission | NONE |
 | `U+F9200` | `U+F92BF` | OPEN_SLOT | NONE | Permanent Allocation / Open for Submission | NONE |
 | `U+F92C0` | `U+F941F` | Placeholder (RNUR Embassy Mirror) | RNUR | Permanent Allocation / RNUR Embassy Mirror | NONE |
 | `U+F9420` | `U+F948F` | Pogi (RNUR Embassy Mirror) | RNUR | Permanent Allocation / RNUR Embassy Mirror | NONE |

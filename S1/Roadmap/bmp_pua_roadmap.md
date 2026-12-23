@@ -5,7 +5,7 @@ This matrix maps out allocations visually across the 16-column boundaries of the
 * 🟪 = **Core CSUR / Shared Allocations** (Purple)
 * 🟩 = **UCSUR-Only Allocations** (Green)
 * 🟥 = **SPUCE Project Allocations** (Red)
-* 🟧 = **RNUR Set 1 Allocations** (Orange) — the former `Placeholder` allocation (`U+F5C0–U+F71F`) was relocated to Set 2 (`U+E9A0–U+EAFF`) in the 2026-10-22 SPUCE allocation update; Pogi is now allocated at `U+F700–U+F76F`.
+* 🟧 = **RNUR Set 1 Allocations** (Orange) — the former `Placeholder` allocation (`U+F5C0–U+F71F`) was relocated to Set 2 (`U+E97B–U+EADA`) in the 2026-10-22 SPUCE allocation update; Pogi is now allocated at `U+F700–U+F76F`.
 
 ---
 
@@ -243,9 +243,9 @@ The eviction and dissolution rules above were applied to the `U+EE00–U+EFFF` i
 | Benjamin Franklin's Phonetic Additions | `EE00–EE0F` | `E820–E82F` | 16 |
 | Loopiform | `EE10–EE5F` | `E830–E89F` | 112 |
 | Sulat Hiligaynon | `EE90–EEDF` | `E8A0–E8CF` | 48 |
-| Western Script | `EEE0–EF2F` | `E8D0–E91F` | 80 |
-| Zurjon | `EF30–EF6F` | `E920–E95F` | 64 |
-| Foldian | `EF70–EFAF` | `E960–E9BF` | 64 |
+| Western Script | `EEE0–EF2F` | `E8D0–E8FA` | 43 |
+| Zurjon | `EF30–EF6F` | `E8FB–E93A` | 64 |
+| Foldian | `EF70–EFAF` | `E93B–E97A` | 64 |
 
 ConstantScript remains unchanged at `U+E000–U+E81F`. The two former Set 1 `???` reservations inside this interval (`U+EE60–U+EE8F` and `U+EFB0–U+EFFF`) were **not** relocated to Set 2: they were dissolved into permanent space, and their addresses in Set 1 are now covered by the Atlantean and Quốc âm tân tự SPUCE allocations respectively. The `???` ranges outside this interval are unaffected by this migration.
 
@@ -263,9 +263,9 @@ The SPUCE allocation update moved the named RNUR allocation `Placeholder` out of
 
 | Script | Former Set 1 range | Set 2 range | Size |
 | :--- | :--- | :--- | ---: |
-| Placeholder | `F5C0–F71F` | `E9A0–EAFF` | 352 |
+| Placeholder | `F5C0–F71F` | `E97B–EADA` | 352 |
 
-* The Set 2 destination begins immediately after Foldian (`U+E960–U+E9BF`), which is unchanged.
+* The Set 2 destination begins immediately after Foldian (`U+E93B–U+E97A`).
 * The `???` ranges are provisional because SPUCE has not assigned them to another block yet; they carry no name, no allocation, and no character repertoire.
 * `Miscellaneous Symbols Extended-I` is a SPUCE allocation: SPUCE supplies the definition, and RNUR represents it inside its own Set 1 layer. Like the other SPUCE allocations, it carries no encoded repertoire yet.
 * The SPUCE allocation of `U+F92C0–U+F941F` (Placeholder, Plane 15) is a separate SPUCE allocation and is unaffected by this update.

@@ -14,11 +14,11 @@ This file is the range-level master index and character-name inventory for docum
 | `U+E820` | `U+E82F` | Benjamin Franklin's Phonetic Additions | Benjamin Franklin | Provisional Lease / Pending Upstream Ratification |
 | `U+E830` | `U+E89F` | Loopiform | Filipe Dos Reis | Provisional Lease / Pending Upstream Ratification |
 | `U+E8A0` | `U+E8CF` | Sulat Hiligaynon | Julius Dalum | Provisional Lease / Pending Upstream Ratification |
-| `U+E8D0` | `U+E91F` | Western Script | Julius Dalum | Provisional Lease / Pending Upstream Ratification |
-| `U+E920` | `U+E95F` | Zurjon | u/Willing_Squirrel_741 | Provisional Lease / Pending Upstream Ratification |
-| `U+E960` | `U+E99F` | Foldian | u/Willing_Squirrel_741 | Provisional Lease / Pending Upstream Ratification |
-| `U+E9A0` | `U+EAFF` | Placeholder | NONE | Provisional Lease / Pending Upstream Ratification |
-| `U+EB00` | `U+F8FF` | OPEN_SANDBOX | NONE | Waiting for Submissions |
+| `U+E8D0` | `U+E8FA` | Western Script | Julius Dalum | Provisional Lease / Pending Upstream Ratification |
+| `U+E8FB` | `U+E93A` | Zurjon | u/Willing_Squirrel_741 | Provisional Lease / Pending Upstream Ratification |
+| `U+E93B` | `U+E97A` | Foldian | u/Willing_Squirrel_741 | Provisional Lease / Pending Upstream Ratification |
+| `U+E97B` | `U+EADA` | Placeholder | NONE | Provisional Lease / Pending Upstream Ratification |
+| `U+EADB` | `U+F8FF` | OPEN_SANDBOX | NONE | Waiting for Submissions |
 | `U+F0000` | `U+FFFFF` | OPEN_SANDBOX | NONE | Waiting for Submissions |
 | `U+100000` | `U+10FFFF` | OPEN_SANDBOX | NONE | Waiting for Submissions |
 
@@ -207,9 +207,9 @@ Set 2 relocation of the former Set 1 allocation `U+EE90-U+EEDF` (shrunk from 80 
 | `(2, U+E8C5)` | HILIGAYNON VOWEL O | - |
 | `(2, U+E8C6)` | HILIGAYNON ZERO VOWEL | - |
 
-### Western Script - `U+E8D0-U+E91F`
+### Western Script - `U+E8D0-U+E8FA`
 
-Set 2 relocation of the former Set 1 allocation `U+EEE0-U+EF2F` (80 code points; 43 character names currently documented). The coordinates below are the S2 code points.
+Set 2 relocation of the former Set 1 allocation `U+EEE0-U+EF2F` (shrunk from 80 to 43 code points; all 43 character names currently documented). The coordinates below are the S2 code points.
 
 | Code (S2 coordinate) | Character name | Notes |
 | :--- | :--- | :--- |
@@ -257,6 +257,68 @@ Set 2 relocation of the former Set 1 allocation `U+EEE0-U+EF2F` (80 code points;
 | `(2, U+E8F9)` | WESTERN SCRIPT SIDE VOWEL U | - |
 | `(2, U+E8FA)` | WESTERN SCRIPT SIDE RING | - |
 
+### Foldian - `U+E93B-U+E97A`
+
+Set 2 relocation of the former Set 1 allocation `U+EF70-U+EFAF` (64 code points; 55 character names currently documented). The coordinates below are the S2 code points.
+
+| Code (S2 coordinate) | Character name | Notes |
+| :--- | :--- | :--- |
+| `(2, U+E93B)` | FOLDIAN CAPITAL LETTER A | - |
+| `(2, U+E93C)` | FOLDIAN CAPITAL LETTER B | - |
+| `(2, U+E93D)` | FOLDIAN CAPITAL LETTER C | - |
+| `(2, U+E93E)` | FOLDIAN CAPITAL LETTER D | - |
+| `(2, U+E93F)` | FOLDIAN CAPITAL LETTER E | - |
+| `(2, U+E940)` | FOLDIAN CAPITAL LETTER EN | - |
+| `(2, U+E941)` | FOLDIAN CAPITAL LETTER F | - |
+| `(2, U+E942)` | FOLDIAN CAPITAL LETTER G | - |
+| `(2, U+E943)` | FOLDIAN CAPITAL LETTER H | - |
+| `(2, U+E944)` | FOLDIAN CAPITAL LETTER I | - |
+| `(2, U+E945)` | FOLDIAN CAPITAL LETTER J | - |
+| `(2, U+E946)` | FOLDIAN CAPITAL LETTER K | - |
+| `(2, U+E947)` | FOLDIAN CAPITAL LETTER L | - |
+| `(2, U+E948)` | FOLDIAN CAPITAL LETTER M | - |
+| `(2, U+E949)` | FOLDIAN CAPITAL LETTER N | - |
+| `(2, U+E94A)` | FOLDIAN CAPITAL LETTER O | - |
+| `(2, U+E94B)` | FOLDIAN CAPITAL LETTER P | - |
+| `(2, U+E94C)` | FOLDIAN CAPITAL LETTER Q | - |
+| `(2, U+E94D)` | FOLDIAN CAPITAL LETTER R | - |
+| `(2, U+E94E)` | FOLDIAN CAPITAL LETTER S | - |
+| `(2, U+E94F)` | FOLDIAN CAPITAL LETTER T | - |
+| `(2, U+E950)` | FOLDIAN CAPITAL LETTER U | - |
+| `(2, U+E951)` | FOLDIAN CAPITAL LETTER UN | - |
+| `(2, U+E952)` | FOLDIAN CAPITAL LETTER V | - |
+| `(2, U+E953)` | FOLDIAN CAPITAL LETTER W | - |
+| `(2, U+E954)` | FOLDIAN CAPITAL LETTER X | - |
+| `(2, U+E955)` | FOLDIAN CAPITAL LETTER Z | - |
+| `(2, U+E956)` | FOLDIAN SMALL LETTER A | - |
+| `(2, U+E957)` | FOLDIAN SMALL LETTER B | - |
+| `(2, U+E958)` | FOLDIAN SMALL LETTER C | - |
+| `(2, U+E959)` | FOLDIAN SMALL LETTER D | - |
+| `(2, U+E95A)` | FOLDIAN SMALL LETTER E | - |
+| `(2, U+E95B)` | FOLDIAN SMALL LETTER EN | - |
+| `(2, U+E95C)` | FOLDIAN SMALL LETTER F | - |
+| `(2, U+E95D)` | FOLDIAN SMALL LETTER G | - |
+| `(2, U+E95E)` | FOLDIAN SMALL LETTER H | - |
+| `(2, U+E95F)` | FOLDIAN SMALL LETTER I | - |
+| `(2, U+E960)` | FOLDIAN SMALL LETTER J | - |
+| `(2, U+E961)` | FOLDIAN SMALL LETTER K | - |
+| `(2, U+E962)` | FOLDIAN SMALL LETTER L | - |
+| `(2, U+E963)` | FOLDIAN SMALL LETTER M | - |
+| `(2, U+E964)` | FOLDIAN SMALL LETTER N | - |
+| `(2, U+E965)` | FOLDIAN SMALL LETTER O | - |
+| `(2, U+E966)` | FOLDIAN SMALL LETTER P | - |
+| `(2, U+E967)` | FOLDIAN SMALL LETTER Q | - |
+| `(2, U+E968)` | FOLDIAN SMALL LETTER R | - |
+| `(2, U+E969)` | FOLDIAN SMALL LETTER S | - |
+| `(2, U+E96A)` | FOLDIAN SMALL LETTER T | - |
+| `(2, U+E96B)` | FOLDIAN SMALL LETTER U | - |
+| `(2, U+E96C)` | FOLDIAN SMALL LETTER UN | - |
+| `(2, U+E96D)` | FOLDIAN SMALL LETTER V | - |
+| `(2, U+E96E)` | FOLDIAN SMALL LETTER W | - |
+| `(2, U+E96F)` | FOLDIAN SMALL LETTER X | - |
+| `(2, U+E970)` | FOLDIAN SMALL LETTER Z | - |
+| `(2, U+E971)` | FOLDIAN COMBINING VOWEL LENGTHNER | - |
+
 ## Unassigned positions inside registered blocks
 
 Positions below belong to a registered S2 allocation block but currently have no character name documented in this file.
@@ -264,7 +326,7 @@ Positions below belong to a registered S2 allocation block but currently have no
 - Benjamin Franklin's Phonetic Additions (`U+E820-U+E82F`): `U+E82C`-`U+E82F`
 - Loopiform (`U+E830-U+E89F`): `U+E89D`-`U+E89F` (3 code points; names not yet documented in this file)
 - Sulat Hiligaynon (`U+E8A0-U+E8CF`): `U+E8C7`-`U+E8CF` (9 code points; names not yet documented in this file)
-- Western Script (`U+E8D0-U+E91F`): `U+E8FB`-`U+E91F` (37 code points; names not yet documented in this file)
+- Foldian (`U+E93B-U+E97A`): `U+E972`-`U+E97A` (9 code points; names not yet documented in this file)
 
 ## Notes
 

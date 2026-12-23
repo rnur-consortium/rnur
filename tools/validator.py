@@ -90,12 +90,12 @@ RELOCATED_SCRIPTS = [
     ("Benjamin Franklin's Phonetic Additions", 0xEE00, 0xEE0F, 0xE820, 0xE82F),
     ("Loopiform",                              0xEE10, 0xEE5F, 0xE830, 0xE89F),
     ("Sulat Hiligaynon",                       0xEE90, 0xEEDF, 0xE8A0, 0xE8CF),
-    ("Western Script",                         0xEEE0, 0xEF2F, 0xE8D0, 0xE91F),
-    ("Zurjon",                                 0xEF30, 0xEF6F, 0xE920, 0xE95F),
-    ("Foldian",                                0xEF70, 0xEFAF, 0xE960, 0xE99F),
-    ("Placeholder",                            0xF5C0, 0xF71F, 0xE9A0, 0xEAFF),
+    ("Western Script",                         0xEEE0, 0xEF2F, 0xE8D0, 0xE8FA),
+    ("Zurjon",                                 0xEF30, 0xEF6F, 0xE8FB, 0xE93A),
+    ("Foldian",                                0xEF70, 0xEFAF, 0xE93B, 0xE97A),
+    ("Placeholder",                            0xF5C0, 0xF71F, 0xE97B, 0xEADA),
 ]
-RELOCATION_DESTINATION = (0xE820, 0xEAFF)
+RELOCATION_DESTINATION = (0xE820, 0xEADA)
 
 # Set 1 embassy mirrors of the Set 2 relocated scripts. Each entry is
 # (script, Set 2 start, Set 2 end, embassy start, embassy end).
@@ -103,10 +103,10 @@ EMBASSY_MIRRORS = [
     ("Benjamin Franklin's Phonetic Additions", 0xE820, 0xE82F, 0xF9000, 0xF900F),
     ("Loopiform", 0xE830, 0xE89F, 0xF9010, 0xF907F),
     ("Sulat Hiligaynon", 0xE8A0, 0xE8CF, 0xF9090, 0xF90BF),
-    ("Western Script", 0xE8D0, 0xE91F, 0xF90E0, 0xF912F),
-    ("Placeholder", 0xE9A0, 0xEAFF, 0xF92C0, 0xF941F),
-    ("Zurjon", 0xE920, 0xE95F, 0xFB130, 0xFB16F),
-    ("Foldian", 0xE960, 0xE99F, 0xFB170, 0xFB1AF),
+    ("Western Script", 0xE8D0, 0xE8FA, 0xF90E0, 0xF910A),
+    ("Placeholder", 0xE97B, 0xEADA, 0xF92C0, 0xF941F),
+    ("Zurjon", 0xE8FB, 0xE93A, 0xFB130, 0xFB16F),
+    ("Foldian", 0xE93B, 0xE97A, 0xFB170, 0xFB1AF),
 ]
 PERMANENT_EMBASSY_RANGES = (
     (0xF9000, 0xF9FFF),
@@ -130,13 +130,13 @@ FORMER_PROVISIONAL_RANGES = [
 CONSTANTSCRIPT_RANGE = (0xE000, 0xE81F)
 
 # The named 'Placeholder' allocation was relocated from Set 1 (U+F5C0-U+F71F)
-# to Set 2 (U+E9A0-U+EAFF) under the SPUCE allocation update of 2026-10-22.
+# to Set 2 (U+E97B-U+EADA) under the SPUCE allocation update of 2026-10-22.
 # Its inclusive size (352 code points) is preserved, and the Set 2 destination
-# begins immediately after Foldian (U+E960-U+E99F).
-PLACEHOLDER_SET2_RANGE = (0xE9A0, 0xEAFF)
+# begins immediately after Foldian (U+E93B-U+E97A).
+PLACEHOLDER_SET2_RANGE = (0xE97B, 0xEADA)
 PLACEHOLDER_SET1_RANGE = (0xF5C0, 0xF71F)
 PLACEHOLDER_SIZE = 352
-FOLDIAN_SET2_RANGE = (0xE960, 0xE99F)
+FOLDIAN_SET2_RANGE = (0xE93B, 0xE97A)
 
 # The current Set 1 layout across the former Placeholder range and adjacent
 # provisional space, with Pogi occupying U+F700-U+F76F.
@@ -395,9 +395,11 @@ def check_migration_invariants(base_dir):
             continue
         old_size = inclusive_size(old_s, old_e)
         new_size = inclusive_size(new_s, new_e)
-        # Intentional size changes on relocation: Loopiform expanded 80 -> 112
-        # and Sulat Hiligaynon shrunk 80 -> 48; other scripts preserve size.
-        expected_sizes = {'Loopiform': (80, 112), 'Sulat Hiligaynon': (80, 48)}
+        # Intentional size changes on relocation: Loopiform expanded 80 -> 112,
+        # Sulat Hiligaynon shrunk 80 -> 48, Western Script shrunk 80 -> 43;
+        # other scripts preserve size.
+        expected_sizes = {'Loopiform': (80, 112), 'Sulat Hiligaynon': (80, 48),
+                          'Western Script': (80, 43)}
         if name in expected_sizes:
             exp_old, exp_new = expected_sizes[name]
             if old_size != exp_old or new_size != exp_new:
@@ -603,8 +605,8 @@ def check_migration_invariants(base_dir):
         fail("UNIDATA/S2/Blocks.txt missing the Constantscript block")
     if any(n == 'OPEN_SLOT' and s == 0xE820 for s, e, n in s2_blocks):
         fail("UNIDATA/S2/Blocks.txt still reports U+E820.. as open space")
-    if (0xEB00, 0xF8FF, 'OPEN_SLOT') not in s2_blocks:
-        fail("UNIDATA/S2/Blocks.txt should keep U+EB00..U+F8FF as OPEN_SLOT")
+    if (0xEADB, 0xF8FF, 'OPEN_SLOT') not in s2_blocks:
+        fail("UNIDATA/S2/Blocks.txt should keep U+EADB..U+F8FF as OPEN_SLOT")
     if (PLACEHOLDER_SET2_RANGE[0], PLACEHOLDER_SET2_RANGE[1], 'Placeholder') not in s2_blocks:
         fail("UNIDATA/S2/Blocks.txt missing the relocated 'Placeholder' block "
              f"({PLACEHOLDER_SET2_RANGE[0]:04X}..{PLACEHOLDER_SET2_RANGE[1]:04X})")

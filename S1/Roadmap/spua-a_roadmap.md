@@ -675,8 +675,8 @@ Plane 15 is provisionally zoned by SPUCE into the thirteen sectors below. Two of
     </tr>
     <tr>
       <td align="center"><b>F91xx</b></td>
-      <td colspan="3" align="center">🟧 Western Script (F9100–F912F)</td>
-      <td colspan="13" align="center">(F9130–F91FF)</td>
+      <td colspan="1" align="center">🟧 Western Script (F9100–F910A)</td>
+      <td colspan="15" align="center">(F910B–F91FF)</td>
     </tr>
     <tr>
       <td align="center"><b>F92xx</b></td>

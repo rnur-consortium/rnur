@@ -20,12 +20,49 @@
 # NOTE: Character entries will be populated as each block's repertoire is
 # finalized. This file currently contains the Placeholder repertoire only.
 #
-# --- Placeholder (E9A0..EAFF) ---
+# --- Placeholder (E97B..EADA) ---
 # An English cipher script. This is a named RNUR Set 2 allocation, not a
-# structural placeholder; the repertoire spans E9A0 through EAFF. It was
+# structural placeholder; the repertoire spans E97B through EADA. It was
 # relocated from the former Set 1 allocation U+F5C0-U+F71F under the SPUCE
 # allocation update of 2026-10-22.
 #
+E97B;PLACEHOLDER-E97B;Lo;0;L;;;;;N;;;;;
+E97C;PLACEHOLDER-E97C;Lo;0;L;;;;;N;;;;;
+E97D;PLACEHOLDER-E97D;Lo;0;L;;;;;N;;;;;
+E97E;PLACEHOLDER-E97E;Lo;0;L;;;;;N;;;;;
+E97F;PLACEHOLDER-E97F;Lo;0;L;;;;;N;;;;;
+E980;PLACEHOLDER-E980;Lo;0;L;;;;;N;;;;;
+E981;PLACEHOLDER-E981;Lo;0;L;;;;;N;;;;;
+E982;PLACEHOLDER-E982;Lo;0;L;;;;;N;;;;;
+E983;PLACEHOLDER-E983;Lo;0;L;;;;;N;;;;;
+E984;PLACEHOLDER-E984;Lo;0;L;;;;;N;;;;;
+E985;PLACEHOLDER-E985;Lo;0;L;;;;;N;;;;;
+E986;PLACEHOLDER-E986;Lo;0;L;;;;;N;;;;;
+E987;PLACEHOLDER-E987;Lo;0;L;;;;;N;;;;;
+E988;PLACEHOLDER-E988;Lo;0;L;;;;;N;;;;;
+E989;PLACEHOLDER-E989;Lo;0;L;;;;;N;;;;;
+E98A;PLACEHOLDER-E98A;Lo;0;L;;;;;N;;;;;
+E98B;PLACEHOLDER-E98B;Lo;0;L;;;;;N;;;;;
+E98C;PLACEHOLDER-E98C;Lo;0;L;;;;;N;;;;;
+E98D;PLACEHOLDER-E98D;Lo;0;L;;;;;N;;;;;
+E98E;PLACEHOLDER-E98E;Lo;0;L;;;;;N;;;;;
+E98F;PLACEHOLDER-E98F;Lo;0;L;;;;;N;;;;;
+E990;PLACEHOLDER-E990;Lo;0;L;;;;;N;;;;;
+E991;PLACEHOLDER-E991;Lo;0;L;;;;;N;;;;;
+E992;PLACEHOLDER-E992;Lo;0;L;;;;;N;;;;;
+E993;PLACEHOLDER-E993;Lo;0;L;;;;;N;;;;;
+E994;PLACEHOLDER-E994;Lo;0;L;;;;;N;;;;;
+E995;PLACEHOLDER-E995;Lo;0;L;;;;;N;;;;;
+E996;PLACEHOLDER-E996;Lo;0;L;;;;;N;;;;;
+E997;PLACEHOLDER-E997;Lo;0;L;;;;;N;;;;;
+E998;PLACEHOLDER-E998;Lo;0;L;;;;;N;;;;;
+E999;PLACEHOLDER-E999;Lo;0;L;;;;;N;;;;;
+E99A;PLACEHOLDER-E99A;Lo;0;L;;;;;N;;;;;
+E99B;PLACEHOLDER-E99B;Lo;0;L;;;;;N;;;;;
+E99C;PLACEHOLDER-E99C;Lo;0;L;;;;;N;;;;;
+E99D;PLACEHOLDER-E99D;Lo;0;L;;;;;N;;;;;
+E99E;PLACEHOLDER-E99E;Lo;0;L;;;;;N;;;;;
+E99F;PLACEHOLDER-E99F;Lo;0;L;;;;;N;;;;;
 E9A0;PLACEHOLDER-E9A0;Lo;0;L;;;;;N;;;;;
 E9A1;PLACEHOLDER-E9A1;Lo;0;L;;;;;N;;;;;
 E9A2;PLACEHOLDER-E9A2;Lo;0;L;;;;;N;;;;;
@@ -341,43 +378,6 @@ EAD7;PLACEHOLDER-EAD7;Lo;0;L;;;;;N;;;;;
 EAD8;PLACEHOLDER-EAD8;Lo;0;L;;;;;N;;;;;
 EAD9;PLACEHOLDER-EAD9;Lo;0;L;;;;;N;;;;;
 EADA;PLACEHOLDER-EADA;Lo;0;L;;;;;N;;;;;
-EADB;PLACEHOLDER-EADB;Lo;0;L;;;;;N;;;;;
-EADC;PLACEHOLDER-EADC;Lo;0;L;;;;;N;;;;;
-EADD;PLACEHOLDER-EADD;Lo;0;L;;;;;N;;;;;
-EADE;PLACEHOLDER-EADE;Lo;0;L;;;;;N;;;;;
-EADF;PLACEHOLDER-EADF;Lo;0;L;;;;;N;;;;;
-EAE0;PLACEHOLDER-EAE0;Lo;0;L;;;;;N;;;;;
-EAE1;PLACEHOLDER-EAE1;Lo;0;L;;;;;N;;;;;
-EAE2;PLACEHOLDER-EAE2;Lo;0;L;;;;;N;;;;;
-EAE3;PLACEHOLDER-EAE3;Lo;0;L;;;;;N;;;;;
-EAE4;PLACEHOLDER-EAE4;Lo;0;L;;;;;N;;;;;
-EAE5;PLACEHOLDER-EAE5;Lo;0;L;;;;;N;;;;;
-EAE6;PLACEHOLDER-EAE6;Lo;0;L;;;;;N;;;;;
-EAE7;PLACEHOLDER-EAE7;Lo;0;L;;;;;N;;;;;
-EAE8;PLACEHOLDER-EAE8;Lo;0;L;;;;;N;;;;;
-EAE9;PLACEHOLDER-EAE9;Lo;0;L;;;;;N;;;;;
-EAEA;PLACEHOLDER-EAEA;Lo;0;L;;;;;N;;;;;
-EAEB;PLACEHOLDER-EAEB;Lo;0;L;;;;;N;;;;;
-EAEC;PLACEHOLDER-EAEC;Lo;0;L;;;;;N;;;;;
-EAED;PLACEHOLDER-EAED;Lo;0;L;;;;;N;;;;;
-EAEE;PLACEHOLDER-EAEE;Lo;0;L;;;;;N;;;;;
-EAEF;PLACEHOLDER-EAEF;Lo;0;L;;;;;N;;;;;
-EAF0;PLACEHOLDER-EAF0;Lo;0;L;;;;;N;;;;;
-EAF1;PLACEHOLDER-EAF1;Lo;0;L;;;;;N;;;;;
-EAF2;PLACEHOLDER-EAF2;Lo;0;L;;;;;N;;;;;
-EAF3;PLACEHOLDER-EAF3;Lo;0;L;;;;;N;;;;;
-EAF4;PLACEHOLDER-EAF4;Lo;0;L;;;;;N;;;;;
-EAF5;PLACEHOLDER-EAF5;Lo;0;L;;;;;N;;;;;
-EAF6;PLACEHOLDER-EAF6;Lo;0;L;;;;;N;;;;;
-EAF7;PLACEHOLDER-EAF7;Lo;0;L;;;;;N;;;;;
-EAF8;PLACEHOLDER-EAF8;Lo;0;L;;;;;N;;;;;
-EAF9;PLACEHOLDER-EAF9;Lo;0;L;;;;;N;;;;;
-EAFA;PLACEHOLDER-EAFA;Lo;0;L;;;;;N;;;;;
-EAFB;PLACEHOLDER-EAFB;Lo;0;L;;;;;N;;;;;
-EAFC;PLACEHOLDER-EAFC;Lo;0;L;;;;;N;;;;;
-EAFD;PLACEHOLDER-EAFD;Lo;0;L;;;;;N;;;;;
-EAFE;PLACEHOLDER-EAFE;Lo;0;L;;;;;N;;;;;
-EAFF;PLACEHOLDER-EAFF;Lo;0;L;;;;;N;;;;;
 #
 # @missing: 0000..10FFFF; <unassigned>
 #
